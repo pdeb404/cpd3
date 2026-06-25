@@ -1,0 +1,774 @@
+
+<h2 class="sr-only">C5 MCQ Question Bank — interactive multiple choice quiz covering all three parts of the syllabus</h2>
+
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+#c5-root{
+  --ink:#23211c;
+  --ink-soft:#5b5648;
+  --paper:#faf5e9;
+  --paper-deep:#f1e9d7;
+  --desk:#1c2333;
+  --desk-deep:#161b29;
+  --rule:#d9cdab;
+  --rule-deep:#c6b896;
+  --red:#a33d29;
+  --red-deep:#822e1f;
+  --red-wash:#f3e1da;
+  --green:#3d6b4f;
+  --green-wash:#e1ebe2;
+  --amber:#92681f;
+  --amber-wash:#f1e6cc;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  box-sizing:border-box;
+  background:var(--desk);
+  background-image:
+    radial-gradient(ellipse at top left, rgba(255,255,255,0.04), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  color:var(--ink);
+  font-family:var(--sans);
+  padding:1.5rem;
+  border-radius:14px;
+}
+#c5-root *{box-sizing:border-box;margin:0;padding:0}
+#c5-root .sheet{
+  background:var(--paper);
+  background-image:radial-gradient(ellipse at 20% 0%, rgba(255,255,255,0.5), transparent 50%);
+  border-radius:6px;
+  box-shadow:0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 40px -16px rgba(0,0,0,0.55);
+  position:relative;
+  overflow:hidden;
+}
+#c5-root .sheet::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--red);
+}
+#c5-root .header{padding:1.4rem 1.5rem 0.9rem;border-bottom:1px solid var(--rule)}
+#c5-root .header-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#c5-root .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+#c5-root .title{font-family:var(--serif);font-size:26px;font-weight:700;margin-top:2px;color:var(--ink);letter-spacing:-0.01em}
+#c5-root .file-no{font-family:var(--mono);font-size:11px;color:var(--ink-soft);text-align:right;line-height:1.5;white-space:nowrap}
+#c5-root .sub{font-size:13px;color:var(--ink-soft);margin-top:6px;font-family:var(--sans)}
+
+#c5-root .controls{display:flex;flex-wrap:wrap;gap:8px;padding:0.9rem 1.5rem;border-bottom:1px solid var(--rule);align-items:center}
+#c5-root select{
+  font-size:12.5px;padding:7px 10px;border-radius:4px;border:1px solid var(--rule-deep);
+  background:var(--paper);color:var(--ink);cursor:pointer;font-family:var(--sans);font-weight:500;
+}
+#c5-root select:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#c5-root button{
+  font-size:12.5px;padding:7px 13px;border-radius:4px;border:1px solid var(--rule-deep);
+  background:var(--paper);color:var(--ink);cursor:pointer;font-family:var(--sans);font-weight:500;
+  transition:background 0.12s, border-color 0.12s;
+}
+#c5-root button:hover{background:var(--paper-deep);border-color:var(--ink-soft)}
+#c5-root button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#c5-root #review-btn.active{background:var(--red);color:var(--paper);border-color:var(--red-deep)}
+#c5-root .jump-toggle{margin-left:0;font-family:var(--mono);letter-spacing:0.03em}
+#c5-root .cram-toggle{
+  margin-left:auto;font-family:var(--mono);letter-spacing:0.02em;font-weight:700;
+  background:var(--red);color:var(--paper);border-color:var(--red-deep);
+}
+#c5-root .cram-toggle:hover{background:var(--red-deep)}
+#c5-root .cram-toggle.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+#c5-root .cram-area{padding:0.4rem 1.5rem 1.2rem}
+#c5-root .cram-hint{
+  font-family:var(--mono);font-size:11px;color:var(--ink-soft);padding:10px 0 4px;
+  border-bottom:1px solid var(--rule);margin-bottom:10px;
+}
+#c5-root .cram-section{margin-top:18px}
+#c5-root .cram-section:first-child{margin-top:0}
+#c5-root .cram-section-title{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--paper);background:var(--ink);display:inline-block;padding:4px 10px;border-radius:3px;
+  margin-bottom:10px;font-weight:600;
+}
+#c5-root .cram-row{
+  display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);
+}
+#c5-root .cram-row:last-child{border-bottom:none}
+#c5-root .cram-idx{font-family:var(--mono);font-size:11px;color:var(--ink-soft);padding-top:3px}
+#c5-root .cram-q{font-family:var(--serif);font-size:14.5px;line-height:1.45;font-weight:600;color:var(--ink);margin-bottom:5px}
+#c5-root .cram-ans{
+  display:inline-flex;gap:6px;align-items:baseline;background:var(--green-wash);color:var(--green);
+  border:1px solid var(--green);border-radius:4px;padding:4px 10px;font-size:13px;font-weight:600;
+}
+#c5-root .cram-ans .cram-letter{font-family:var(--mono);font-weight:700}
+#c5-root .cram-exp{font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
+#c5-root .cram-badges{display:flex;gap:5px;margin-bottom:5px}
+#c5-root .cram-badges .badge{font-size:9px;padding:2px 6px}
+
+#c5-root .jump-panel{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px;
+  background:var(--paper-deep);padding:14px 1.5rem;border-bottom:1px solid var(--rule);
+}
+#c5-root .jump-cell{
+  aspect-ratio:1;border-radius:50%;border:1.5px solid var(--rule-deep);background:var(--paper);
+  color:var(--ink-soft);font-size:10.5px;font-family:var(--mono);font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform 0.1s;
+}
+#c5-root .jump-cell:hover{transform:scale(1.12);border-color:var(--ink)}
+#c5-root .jump-cell.cur{border-color:var(--ink);border-width:2px;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+#c5-root .jump-cell.correct{background:var(--green-wash);color:var(--green);border-color:var(--green)}
+#c5-root .jump-cell.wrong{background:var(--red-wash);color:var(--red);border-color:var(--red)}
+#c5-root .jump-cell.skip{background:var(--amber-wash);color:var(--amber);border-color:var(--amber)}
+
+#c5-root .stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--rule);
+}
+#c5-root .stat{padding:14px 8px;text-align:center;border-right:1px solid var(--rule)}
+#c5-root .stat:last-child{border-right:none}
+#c5-root .stat-n{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--ink)}
+#c5-root .stat-l{font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+#c5-root .stat-n.correct{color:var(--green)}
+#c5-root .stat-n.wrong{color:var(--red)}
+#c5-root .stat-n.skip{color:var(--amber)}
+
+#c5-root .progress-bar{height:3px;background:var(--rule);overflow:hidden}
+#c5-root .progress-fill{height:100%;background:var(--red);transition:width 0.3s}
+
+#c5-root .quiz-area{padding:1.6rem 1.5rem 1rem}
+#c5-root .card{position:relative}
+#c5-root .q-meta{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+#c5-root .badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.04em;padding:3px 8px;border-radius:3px;
+  font-weight:600;border:1px solid transparent;text-transform:uppercase;
+}
+#c5-root .b-part{background:var(--ink);color:var(--paper)}
+#c5-root .b-type{background:transparent;color:var(--ink-soft);border-color:var(--rule-deep)}
+#c5-root .b-diff-easy{background:var(--green-wash);color:var(--green)}
+#c5-root .b-diff-med{background:var(--amber-wash);color:var(--amber)}
+#c5-root .b-diff-hard{background:var(--red-wash);color:var(--red)}
+#c5-root .q-num{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-bottom:10px;letter-spacing:0.02em}
+#c5-root .q-text{font-family:var(--serif);font-size:18px;line-height:1.5;margin-bottom:18px;font-weight:600;color:var(--ink)}
+
+#c5-root .options{display:flex;flex-direction:column;gap:9px}
+#c5-root .opt{
+  padding:12px 16px;border-radius:5px;border:1.5px solid var(--rule-deep);cursor:pointer;
+  font-size:14.5px;line-height:1.5;transition:background 0.12s,border-color 0.12s;text-align:left;
+  background:var(--paper);color:var(--ink);font-family:var(--sans);display:flex;gap:10px;
+}
+#c5-root .opt .opt-letter{
+  font-family:var(--mono);font-weight:700;color:var(--ink-soft);flex-shrink:0;width:18px;
+}
+#c5-root .opt:hover:not(:disabled){background:var(--paper-deep);border-color:var(--ink-soft)}
+#c5-root .opt:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#c5-root .opt.correct{background:var(--green-wash);border-color:var(--green);color:var(--green)}
+#c5-root .opt.correct .opt-letter{color:var(--green)}
+#c5-root .opt.wrong{background:var(--red-wash);border-color:var(--red);color:var(--red)}
+#c5-root .opt.wrong .opt-letter{color:var(--red)}
+#c5-root .opt:disabled{cursor:default}
+
+#c5-root .explanation{
+  margin-top:14px;padding:13px 16px;background:var(--paper-deep);border-radius:4px;
+  font-size:13px;line-height:1.65;color:var(--ink-soft);border-left:3px solid var(--ink);font-family:var(--sans);
+}
+#c5-root .explanation strong{font-family:var(--mono);font-size:11.5px;letter-spacing:0.03em;text-transform:uppercase;display:block;margin-bottom:5px}
+#c5-root .explanation.is-correct{border-left-color:var(--green)}
+#c5-root .explanation.is-correct strong{color:var(--green)}
+#c5-root .explanation.is-wrong{border-left-color:var(--red)}
+#c5-root .explanation.is-wrong strong{color:var(--red)}
+
+#c5-root .nav{display:flex;gap:8px;padding:1rem 1.5rem;flex-wrap:wrap;border-top:1px solid var(--rule)}
+#c5-root .nav button{padding:9px 18px}
+#c5-root .btn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#c5-root .btn-primary:hover{background:#000}
+#c5-root .skip-btn{margin-left:auto}
+#c5-root .result-panel{text-align:center;padding:2.5rem 1.5rem}
+#c5-root .result-stamp{
+  display:inline-block;border:3px solid var(--red);color:var(--red);border-radius:8px;
+  padding:6px 18px;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  transform:rotate(-3deg);margin-bottom:14px;font-weight:700;
+}
+#c5-root .result-stamp.pass{border-color:var(--green);color:var(--green)}
+#c5-root .result-score{font-family:var(--serif);font-size:52px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+#c5-root .result-msg{font-size:14.5px;color:var(--ink-soft);margin-bottom:1.6rem;line-height:1.6}
+#c5-root .result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#c5-root .empty{text-align:center;padding:3rem 1.5rem;color:var(--ink-soft);font-size:14px;font-family:var(--serif);font-style:italic}
+
+#c5-root .footer-bar{padding:0.7rem 1.5rem 0;text-align:center}
+#c5-root .kbd-hint{font-size:11px;color:var(--ink-soft);font-family:var(--mono)}
+#c5-root .kbd-hint kbd{font-family:var(--mono);border:1px solid var(--rule-deep);border-radius:3px;padding:1px 6px;font-size:10px;background:var(--paper-deep)}
+#c5-root .save-note{font-size:10.5px;color:var(--ink-soft);text-align:center;margin-top:6px;min-height:14px;font-family:var(--mono);padding-bottom:0.6rem}
+
+@media (max-width:520px){
+  #c5-root{padding:0.75rem}
+  #c5-root .header,#c5-root .controls,#c5-root .quiz-area,#c5-root .nav{padding-left:1rem;padding-right:1rem}
+  #c5-root .title{font-size:21px}
+  #c5-root .q-text{font-size:16px}
+  #c5-root .file-no{display:none}
+}
+</style>
+
+<div id="c5-root">
+<div class="sheet">
+
+<div class="header">
+  <div class="header-row">
+    <div>
+      <div class="eyebrow">Examination Dossier · Civics &amp; Economy</div>
+      <div class="title">C5 Question Bank</div>
+    </div>
+    <div class="file-no">FILE NO. C5-MCQ-157<br>8 SECTIONS ON RECORD</div>
+  </div>
+  <div class="sub" id="bank-sub">157 questions across all chapters — direct recall, tricky distractors, and analytical</div>
+</div>
+
+<div class="controls">
+  <select id="filter-part">
+    <option value="all">All Parts</option>
+    <option value="P1">Part 1 — Economy &amp; Governance</option>
+    <option value="P2E">Part 2A — Environment</option>
+    <option value="P2T">Part 2B — Trade &amp; World</option>
+    <option value="P2S">Part 2C — SDGs</option>
+    <option value="P3S">Part 3A — Space</option>
+    <option value="P3B">Part 3B — Nano &amp; Biotech</option>
+    <option value="P3I">Part 3C — IPR</option>
+    <option value="P3D">Part 3D — NeGP &amp; Digital India</option>
+  </select>
+  <select id="filter-diff">
+    <option value="all">All Difficulties</option>
+    <option value="easy">Easy (direct recall)</option>
+    <option value="med">Medium (connect the dots)</option>
+    <option value="hard">Hard (tricky/analytical)</option>
+  </select>
+  <select id="filter-type">
+    <option value="all">All Types</option>
+    <option value="direct">Direct recall</option>
+    <option value="trick">Tricky distractor</option>
+    <option value="analytical">Analytical</option>
+    <option value="date">Date/Number</option>
+  </select>
+  <button onclick="shuffleQ()">Shuffle ↺</button>
+  <button id="review-btn" onclick="toggleReview()">Review wrong/skipped</button>
+  <button onclick="resetAll()">Reset all</button>
+  <button id="cram-btn" class="cram-toggle" onclick="toggleCram()">⚡ Cram mode — show all answers</button>
+  <button id="jump-btn" class="jump-toggle" onclick="toggleJump()">Answer sheet ▾</button>
+</div>
+
+<div id="jump-panel" class="jump-panel" style="display:none"></div>
+
+<div id="cram-area" style="display:none"></div>
+
+<div id="quiz-mode-area">
+<div class="stats">
+  <div class="stat"><div class="stat-n" id="s-total">0</div><div class="stat-l">In set</div></div>
+  <div class="stat"><div class="stat-n correct" id="s-correct">0</div><div class="stat-l">Correct</div></div>
+  <div class="stat"><div class="stat-n wrong" id="s-wrong">0</div><div class="stat-l">Wrong</div></div>
+  <div class="stat"><div class="stat-n skip" id="s-skip">0</div><div class="stat-l">Skipped</div></div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<div class="quiz-area" id="quiz-area"></div>
+
+<div class="nav">
+  <button onclick="prevQ()">← Prev</button>
+  <button onclick="nextQ()">Next →</button>
+  <button class="skip-btn" onclick="skipQ()">Skip this →</button>
+</div>
+<div class="footer-bar">
+  <div class="kbd-hint"><kbd>A</kbd>-<kbd>D</kbd> or <kbd>1</kbd>-<kbd>4</kbd> to answer · <kbd>←</kbd> <kbd>→</kbd> to navigate · <kbd>S</kbd> to skip</div>
+  <div class="save-note" id="save-note"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const ALL_Q = [
+{"id":1,"part":"P1","type":"direct","diff":"easy","q":"On what date was the Planning Commission of India established?","opts":["15 August 1947","26 January 1950","15 March 1950","1 January 1951"],"ans":2,"exp":"The Planning Commission was set up on 15 March 1950 by a Cabinet Resolution — not a constitutional or statutory body."},
+{"id":2,"part":"P1","type":"trick","diff":"hard","q":"Both the Planning Commission and NITI Aayog share which legal characteristic?","opts":["They are both constitutional bodies under Article 280","They are both statutory bodies created by Acts of Parliament","They are both non-statutory, extra-constitutional bodies created by Cabinet Resolution","They are both advisory bodies under Article 263"],"ans":2,"exp":"Both were created by Cabinet Resolutions — not by Parliament or the Constitution. This is a key trap: people assume NITI Aayog must have a different legal basis since it replaced the Commission. It doesn't."},
+{"id":3,"part":"P1","type":"trick","diff":"hard","q":"Which single feature most fundamentally distinguishes NITI Aayog from the Planning Commission?","opts":["NITI Aayog is chaired by the Prime Minister","NITI Aayog has no power to allocate funds to states","NITI Aayog uses a 15-year vision document instead of Five-Year Plans","NITI Aayog includes Chief Ministers on its Governing Council"],"ans":1,"exp":"The most fundamental distinction is the absence of financial power. The Planning Commission allocated Plan funds via the Gadgil-Mukherjee Formula — NITI Aayog cannot allocate a single rupee. All other differences flow from this."},
+{"id":4,"part":"P1","type":"direct","diff":"easy","q":"Which Five-Year Plan is associated with the Mahalanobis model and emphasis on heavy industry?","opts":["First Plan (1951-56)","Second Plan (1956-61)","Third Plan (1961-66)","Fourth Plan (1969-74)"],"ans":1,"exp":"The Second Plan (1956-61) was based on the Mahalanobis model and led to establishment of steel plants at Bhilai, Durgapur, and Rourkela."},
+{"id":5,"part":"P1","type":"trick","diff":"hard","q":"The 'Plan Holiday' (1966-69) occurred because:","opts":["The Planning Commission was abolished by the Janata Government","Wars of 1962 and 1965 plus droughts disrupted the Third Plan so severely that annual plans replaced it","The Finance Commission recommended suspension of Five-Year Plans","The NDC failed to approve the Fourth Plan"],"ans":1,"exp":"The Third Plan (1961-66) was disrupted by the Sino-Indian War (1962), Indo-Pak War (1965), and severe droughts. This forced a 'Plan Holiday' from 1966-69, during which annual plans were used."},
+{"id":6,"part":"P1","type":"trick","diff":"hard","q":"Which Five-Year Plan was terminated a year early and what replaced it?","opts":["Third Plan; replaced by Plan Holiday","Fifth Plan; replaced by Rolling Plan (Janata Govt)","Sixth Plan; replaced by Rajiv Gandhi's new plan","Eighth Plan; replaced by annual plans"],"ans":1,"exp":"The Fifth Plan (1974-79), themed 'Removal of Poverty' (Garibi Hatao), was terminated a year early by the Janata Government, which ran the Rolling Plan (1978-80) — a Gunnar Myrdal concept."},
+{"id":7,"part":"P1","type":"analytical","diff":"hard","q":"India's tax-to-GDP ratio stands at approximately 11.2%. What is the primary significance of this figure for fiscal policy?","opts":["It shows India overtaxes its citizens compared to developing country norms","It explains why the government relies heavily on borrowing, disinvestment, and asset monetisation to fund expenditure","It demonstrates that GST has been highly successful in broadening the tax base","It means India's fiscal deficit automatically stays below 3% of GDP"],"ans":1,"exp":"A low tax-to-GDP ratio means the government captures only a small share of economic output as revenue. This creates a structural fiscal gap that forces reliance on non-tax sources — borrowing, disinvestment, and monetisation — to fund development expenditure."},
+{"id":8,"part":"P1","type":"date","diff":"med","q":"When did GST come into effect in India?","opts":["1 April 2016","1 July 2017","1 January 2018","1 April 2017"],"ans":1,"exp":"GST was introduced via the 101st Constitutional Amendment Act, 2016, and came into effect on 1 July 2017."},
+{"id":9,"part":"P1","type":"trick","diff":"hard","q":"Under the GST Council's voting mechanism, which statement is correct?","opts":["Each state has equal voting weight regardless of size","The Centre has 50% weightage and states collectively have 50%","The Centre has 1/3rd weightage and states collectively have 2/3rd weightage, requiring a 3/4th majority for decisions","The PM has a casting vote in case of deadlock"],"ans":2,"exp":"Decisions require a 3/4th majority of weighted votes. The Centre has 1/3rd of the weighted votes; all states together have 2/3rd. This is enshrined in Article 279A."},
+{"id":10,"part":"P1","type":"date","diff":"med","q":"At which GST Council meeting was the GST 2.0 rate rationalization approved, and on what date was it effective?","opts":["55th meeting; effective 1 September 2025","56th meeting; effective 22 September 2025","57th meeting; effective 1 October 2025","54th meeting; effective 15 August 2025"],"ans":1,"exp":"The 56th GST Council meeting (3 September 2025) approved GST 2.0, which became effective 22 September 2025 — the first day of Navratri."},
+{"id":11,"part":"P1","type":"trick","diff":"hard","q":"Under GST 2.0 (effective September 2025), which item moved to ZERO percent (exempt)?","opts":["Hair oil and shampoo","UHT milk and all Indian breads (roti, chapati, paratha)","Medical devices and diagnostic kits","Air conditioners and televisions"],"ans":1,"exp":"UHT milk and all Indian breads were made fully exempt (0% GST). Hair oil/shampoo moved to 5%; medical devices to 5%; ACs/TVs to 18%. The 0% category is the hardest to remember correctly."},
+{"id":12,"part":"P1","type":"date","diff":"med","q":"What was India's record GST collection in a single month (April 2025)?","opts":["₹1.84 lakh crore","₹2.10 lakh crore","₹2.36 lakh crore","₹2.00 lakh crore"],"ans":2,"exp":"April 2025 saw the highest-ever single-month GST collection of ₹2.36 lakh crore. The FY2024-25 average was ₹1.84 lakh crore per month."},
+{"id":13,"part":"P1","type":"trick","diff":"hard","q":"GST 2.0 introduced a '40% demerit rate'. Which of the following correctly falls under this rate?","opts":["Cigarettes and bidis (all tobacco)","Luxury cars, large SUVs, and motorcycles above 350cc","Both tobacco products and luxury vehicles","Only paan masala and gutkha"],"ans":1,"exp":"Luxury cars/SUVs and large motorcycles (>350cc) attract the new 40% demerit rate. Tobacco products (cigarettes, bidis, pan masala, gutkha) are a special case — they retain the Compensation Cess until loan obligations are discharged, rather than simply moving to 40%."},
+{"id":14,"part":"P1","type":"analytical","diff":"hard","q":"The government replaced the standalone 'disinvestment target' with 'Miscellaneous Capital Receipts' from FY2024-25. What does this policy shift primarily signal?","opts":["The government has abandoned disinvestment as a strategy","A move from one-shot equity sales to a composite strategy combining disinvestment, closures, and asset monetisation","Greater transparency in fiscal reporting","Compliance with FRBM Act requirements"],"ans":1,"exp":"DIPAM called this a 'new paradigm' — moving away from annual equity-sale targets (which were routinely missed) toward a composite strategy that includes OFS transactions, strategic disinvestment, InvIT-based monetisation, and CPSE closures."},
+{"id":15,"part":"P1","type":"date","diff":"med","q":"What was India's fiscal deficit target as a percentage of GDP in Budget 2026-27?","opts":["3.5%","4.0%","4.3%","4.8%"],"ans":2,"exp":"Budget 2026-27 (presented 1 February 2026) set the fiscal deficit target at 4.3% of GDP, down from the RE of 4.4% for FY2025-26. The long-term glide path targets 50% (±1%) debt-GDP by FY2030-31."},
+{"id":16,"part":"P1","type":"trick","diff":"hard","q":"India's Second Advance Estimate (new GDP series, base year 2022-23) for FY2025-26 growth was:","opts":["7.4% (unchanged from First Advance Estimate)","7.6% (revised up from 7.4% under the old series)","8.4% (Q2 quarterly peak extended to full year)","6.5% (moderated due to global headwinds)"],"ans":1,"exp":"The Second Advance Estimate under the new 2022-23 base series revised FY26 growth to 7.6%, up from the First Advance Estimate of 7.4% (which was under the old 2011-12 base series)."},
+{"id":17,"part":"P1","type":"trick","diff":"hard","q":"When the GDP base year was revised from 2011-12 to 2022-23 (released February 2026), which statement is correct?","opts":["Nominal GDP in absolute rupee terms increased by approximately 3.8%","Nominal GDP in absolute rupee terms decreased by approximately 3.8%, but growth rates were revised upward","Both absolute GDP and growth rates were revised upward","Only growth rates changed; absolute GDP remained the same"],"ans":1,"exp":"Under the new series, nominal GDP for FY24/FY25 is ~3.8% LOWER in absolute size. This is because the new base better reflects the actual economic structure. However, growth rates (year-on-year % change) were revised upward — these two facts are not contradictory."},
+{"id":18,"part":"P1","type":"direct","diff":"easy","q":"The PLFS 2025 Annual Report (January-December 2025) showed Youth (15-29 years) Unemployment Rate at:","opts":["10.3%","9.9%","8.7%","13.6%"],"ans":1,"exp":"Youth UR (Usual Status, 15-29 years) declined from 10.3% in 2024 to 9.9% in 2025, per the PLFS Annual Report 2025 (released March 2026)."},
+{"id":19,"part":"P1","type":"trick","diff":"hard","q":"In PLFS data, Current Weekly Status (CWS) unemployment rate is typically HIGHER than Usual Status unemployment rate. Why?","opts":["CWS includes seasonal workers who may be temporarily unemployed during the reference week","Usual Status double-counts subsidiary workers","CWS only measures urban unemployment","CWS is based on a 30-day reference period"],"ans":0,"exp":"CWS captures activity in just the past 7 days, making it sensitive to seasonal fluctuation and short-term joblessness. Usual Status (365-day reference) smooths this out by counting principal AND subsidiary employment, so it typically shows lower unemployment rates."},
+{"id":20,"part":"P1","type":"trick","diff":"hard","q":"India's Female LFPR (Usual Status) crossed approximately 42% in 2024-25, up from ~23% in 2017-18. Which caveat is most important for a balanced analysis?","opts":["The data is unreliable because PLFS changed its methodology","Much of this growth is in unpaid/self-employed agricultural work in rural areas, not quality employment","Female unemployment rate simultaneously increased, negating the LFPR rise","The increase is entirely driven by urban women entering the workforce"],"ans":1,"exp":"The 'feminisation of workforce' narrative requires this caveat: most of the LFPR increase is in rural, unpaid, family agricultural labour — categories associated with disguised unemployment rather than quality job creation. Exports of manufacturing or formal employment have grown more slowly."},
+{"id":21,"part":"P1","type":"direct","diff":"easy","q":"Under FRBM Act, what fiscal deficit target was originally set, and what did the N.K. Singh Committee (2017) recommend?","opts":["3% originally; NK Singh recommended 2.5% by 2023","4% originally; NK Singh recommended 3% by 2025","3% originally; NK Singh recommended 3.5% to allow flexibility","No target originally; NK Singh set the first target of 3%"],"ans":0,"exp":"FRBM Act 2003 originally targeted eliminating revenue deficit and capping fiscal deficit at 3% of GDP. The N.K. Singh Committee (2017) recommended reducing this further to 2.5%, alongside a 60% debt-to-GDP target by 2023."},
+{"id":22,"part":"P1","type":"analytical","diff":"hard","q":"India's self-employment share fell from 57.5% (2024) to 56.2% (2025) per PLFS 2025. An economist argues this is evidence of 'formalization'. What is the most precise counterargument?","opts":["Self-employment will always remain above 50% so formalization is impossible","A decline in self-employment share means workers moved into formal employment, but many may have shifted to informal wage employment in formal enterprises — which is not formalization","PLFS data is not accurate enough to draw such conclusions","GDP growth is a better indicator of formalization than PLFS"],"ans":1,"exp":"This is the 'informal employment in the formal sector' problem. Even as organized enterprises grow, they may hire contract/gig workers without formal contracts or social security. Moving from self-employment to such informal wage employment does not constitute 'formalization' in the meaningful sense."},
+{"id":23,"part":"P2E","type":"direct","diff":"easy","q":"What is India's current approximate forest cover as a percentage of geographical area, and what is the National Forest Policy 1988 target?","opts":["20%; target 25%","24%; target 33%","30%; target 40%","17%; target 30%"],"ans":1,"exp":"India's forest cover is approximately 24% of geographical area. The National Forest Policy 1988 targets 33% (and 66% for hilly/mountainous areas). The gap between 24% and 33% is directly linked to India's carbon sink NDC commitments."},
+{"id":24,"part":"P2E","type":"date","diff":"med","q":"India's NDC 3.0 was formally submitted to UNFCCC on:","opts":["25 March 2026 (Cabinet approval date)","24 April 2026","1 January 2026","6 November 2025 (COP30 opening)"],"ans":1,"exp":"Cabinet approved NDC 3.0 on 25 March 2026; it was formally SUBMITTED to UNFCCC on 24 April 2026. These two dates are different and both testable."},
+{"id":25,"part":"P2E","type":"trick","diff":"hard","q":"How many of the five Panchamrit pledges (COP26, 2021) were formally embedded in India's 2022 Updated NDC submitted to UNFCCC?","opts":["All five","Three (the three quantitative targets)","Two (50% non-fossil installed capacity + 45% emissions intensity reduction)","One (Net-Zero 2070 target only)"],"ans":2,"exp":"Only TWO Panchamrit elements were formally embedded in the 2022 Updated NDC: (1) 50% non-fossil installed capacity by 2030, and (2) 45% emissions intensity reduction by 2030 over 2005 levels. The 500 GW target, 1 BT emissions reduction, and Net-Zero 2070 were NOT formally included in the NDC text."},
+{"id":26,"part":"P2E","type":"trick","diff":"hard","q":"NDC 3.0 (April 2026) documents that India already met its 2030 non-fossil installed capacity target. What was the figure as of February 2026?","opts":["48.5% (approaching but not yet at 50%)","52.57% (target of 50% met 5 years early)","50.1% (barely met)","60% (already at 2035 target)"],"ans":1,"exp":"As of February 2026, India's non-fossil fuel-based installed capacity was 52.57% — meeting and exceeding the 50% 2030 target five years ahead of schedule. This is one of the most precise data points in NDC 3.0."},
+{"id":27,"part":"P2E","type":"direct","diff":"easy","q":"What are the three quantitative 2035 targets under India's NDC 3.0?","opts":["50% non-fossil / 45% intensity / 2.5-3 BT carbon sink","60% non-fossil / 47% intensity / 3.5-4 BT carbon sink","65% non-fossil / 50% intensity / 4-5 BT carbon sink","55% non-fossil / 47% intensity / 3 BT carbon sink"],"ans":1,"exp":"NDC 3.0 sets: (1) 60% non-fossil installed capacity by 2035, (2) 47% emissions intensity reduction by 2035 (over 2005), (3) 3.5-4 BT CO₂eq carbon sink through forest/tree cover."},
+{"id":28,"part":"P2E","type":"trick","diff":"hard","q":"The NAPCC was launched on 30 June 2008 and has 8 National Missions. Which mission DIRECTLY delivers India's carbon sink NDC commitment?","opts":["National Solar Mission","National Mission for Sustaining the Himalayan Ecosystem","Green India Mission (GIM)","National Mission for Sustainable Agriculture"],"ans":2,"exp":"The Green India Mission (GIM) directly targets afforestation across 10 million hectares and aims for 50-60 MT CO₂ sequestration per year — this is the domestic instrument that delivers the 'carbon sink' component of India's NDC. National Solar Mission delivers the non-fossil energy target."},
+{"id":29,"part":"P2E","type":"analytical","diff":"hard","q":"India's renewable energy installed capacity reached 253.96 GW (Nov 2025), yet coal still accounts for ~75% of electricity generation. This paradox is because:","opts":["NITI Aayog's data is incorrect","Installed capacity and actual electricity generated are different metrics — solar/wind have lower capacity utilization factors than coal","India is building renewable capacity faster than it can use it","Coal generation data is from a different year"],"ans":1,"exp":"Installed capacity (GW) tells you the maximum possible output; actual generation (kWh) depends on how many hours a plant runs. Solar plants generate electricity ~4-5 hours/day at full capacity; coal plants run ~16-20 hours/day. So 253 GW of RE installed capacity generates far fewer actual kWh than the equivalent coal capacity."},
+{"id":30,"part":"P2E","type":"date","diff":"med","q":"The Wildlife Protection Amendment Act 2022 rationalised the Schedules from how many to how many, and what is the maximum imprisonment for Schedule I offences?","opts":["8 to 4 Schedules; 5 years imprisonment","6 to 4 Schedules; 7 years imprisonment","6 to 3 Schedules; 10 years imprisonment","4 to 2 Schedules; 7 years imprisonment"],"ans":1,"exp":"The 2022 Amendment rationalised Schedules from 6 to 4 (merging Schedules III and IV) and increased maximum imprisonment for Schedule I offences to 7 years."},
+{"id":31,"part":"P2E","type":"trick","diff":"hard","q":"The Van (Sanrakshan Evam Samvardhan) Adhiniyam 2023 is controversial because critics argue it:","opts":["Increases penalties too harshly for small forest violations","Removes legal protection from ~1,97,000 sq km of unclassed/unnotified forests previously protected under the 1996 Godavarman Supreme Court judgment","Transfers all forest management to state governments without adequate capacity","Abolishes compensatory afforestation requirements"],"ans":1,"exp":"The landmark 1996 Godavarman judgment defined 'forest' broadly to protect all forests regardless of ownership/classification. Critics argue the 2023 Adhiniyam dilutes this by narrowing the definition, removing protection from vast unclassed forest tracts. The SC issued an interim order (19 Feb 2024) upholding the Godavarman definition pending final adjudication."},
+{"id":32,"part":"P2E","type":"direct","diff":"easy","q":"The COP29 (Baku, 2024) New Collective Quantified Goal (NCQG) set a climate finance target of:","opts":["$100 billion/year by 2030","$300 billion/year by 2035","$1.3 trillion/year by 2035","$500 billion/year by 2025"],"ans":1,"exp":"COP29 agreed on $300 billion/year by 2035 from developed to developing countries. This was widely criticised as insufficient — India and G77+China pushed for $1.3 trillion/year (which was the aspirational target in the Belém COP30 package, not the NCQG)."},
+{"id":33,"part":"P2E","type":"trick","diff":"hard","q":"Which international convention's obligations were the specific trigger for the Wildlife Protection Amendment Act 2022?","opts":["Convention on Biological Diversity (CBD)","Convention on International Trade in Endangered Species (CITES)","Ramsar Convention on Wetlands","Bonn Convention on Migratory Species"],"ans":1,"exp":"The 2022 Amendment was specifically designed to fulfil India's obligations under CITES, empowering the Central Government to designate Management and Scientific Authorities for CITES enforcement."},
+{"id":34,"part":"P2E","type":"analytical","diff":"hard","q":"India's NDC focuses on 'emissions intensity' (emissions per unit of GDP) rather than absolute emissions. What is the strongest critique of this approach for global climate goals?","opts":["It is not TRIPS-compliant","Absolute emissions can continue rising even as intensity falls — allowing total GHG levels to increase while India claims to be meeting its targets","India's GDP data is unreliable, making intensity calculations meaningless","The UNFCCC does not accept intensity-based targets"],"ans":1,"exp":"This is the central equity-vs-accountability tension in India's climate diplomacy. Intensity targets permit continued economic growth and rising absolute emissions, which is justified on equity grounds (low per-capita emissions) but complicates alignment with the global 1.5°C carbon budget that cares about total atmospheric CO₂, not intensity."},
+{"id":35,"part":"P2T","type":"date","diff":"med","q":"What was India's total merchandise + services exports figure for FY2025-26?","opts":["USD 782 billion","USD 825.26 billion","USD 860.09 billion","USD 920 billion"],"ans":2,"exp":"India's total exports (merchandise + services) grew 4.22% to USD 860.09 billion in FY2025-26, up from USD 825.26 billion in FY2024-25."},
+{"id":36,"part":"P2T","type":"trick","diff":"hard","q":"India's merchandise trade deficit widened sharply in FY2025-26 to USD 333.2 billion, yet the overall current account deficit remained sustainable at ~1% of GDP. The primary reason is:","opts":["Higher FDI inflows compensated for the merchandise deficit","The services trade surplus (~USD 214 billion) and large remittance inflows substantially offset the merchandise deficit","Government capital expenditure reduced import dependence","Gold imports fell significantly, reducing the import bill"],"ans":1,"exp":"India's ~USD 214 billion services trade surplus (IT/BPO, professional services, tourism) + ~USD 135.4 billion in remittances together more than offset the growing merchandise deficit. This is the structural shock-absorber in India's BoP."},
+{"id":37,"part":"P2T","type":"trick","diff":"hard","q":"India's gold imports rose from USD 58.01 billion (FY25) to USD 71.98 billion (FY26) despite the import QUANTITY falling from 757 to 721 tonnes. This means:","opts":["The data is inconsistent and likely erroneous","The entire increase was price-driven — the unit value of gold rose from ~USD 76,617 to ~USD 99,825 per kg","India imported more gold from alternative sources not captured in official data","Customs duty reduction caused higher declared values"],"ans":1,"exp":"When value rises but quantity falls, it can only mean price increased. The unit value of gold rose from ~USD 76,617/kg to ~USD 99,825/kg — a ~30% price increase. This is a direct consequence of global gold price rally in 2024-25."},
+{"id":38,"part":"P2T","type":"date","diff":"med","q":"When did the US impose a 50% combined tariff on India, and what triggered it?","opts":["1 January 2025; triggered by India's currency manipulation","27 August 2025; triggered by India's continued imports of Russian crude oil (on top of a 25% reciprocal tariff)","1 March 2026; triggered by India's trade surplus with the US","15 September 2025; triggered by India's refusal to join QUAD naval exercises"],"ans":1,"exp":"A 25% 'reciprocal' tariff effective 1 August 2025 was followed by an additional 25% penalty from 27 August 2025 for India's continued Russian crude imports — bringing the total to 50%. This was among the highest tariff rates imposed on any US trading partner."},
+{"id":39,"part":"P2T","type":"direct","diff":"easy","q":"By February 2026, India's Russian crude oil imports had fallen to approximately:","opts":["1.71 million barrels/day (2025 average, unchanged)","1.16 million barrels/day","0.5 million barrels/day (halved)","2.0 million barrels/day (increased due to sanctions workarounds)"],"ans":1,"exp":"Russia crude imports fell from 1.71 mbpd (2025 average) to 1.16 mbpd by February 2026 — following the interim US-India trade deal (2 February 2026) that cut US tariffs from 50% to ~18%."},
+{"id":40,"part":"P2T","type":"trick","diff":"hard","q":"India's sovereign credit rating was upgraded in August 2025. Simultaneously, forex reserves depleted by ~USD 30.8 billion during April-December 2025. These facts are:","opts":["Contradictory — a credit upgrade should strengthen reserves","Not contradictory — a credit upgrade reflects long-term structural strength, while reserve depletion reflects short-term FPI outflows and RBI's intervention to defend the rupee","Proof that the credit rating methodology is flawed","Both a result of the same policy (RBI dollar purchases)"],"ans":1,"exp":"Credit ratings assess long-term sovereign creditworthiness (fiscal management, debt sustainability, growth trajectory). Reserve depletion was a short-term phenomenon driven by FPI outflows ($16.5 bn net outflow in FY26) and RBI's FX market intervention. These operate on different timescales."},
+{"id":41,"part":"P2T","type":"direct","diff":"easy","q":"India's IMF quota share is approximately:","opts":["1.2%","2.6-2.75%","5.0%","0.8%"],"ans":1,"exp":"India's IMF quota share is approximately 2.6-2.75%, making it roughly the 8th-largest quota holder. India has not borrowed from the IMF since the 1991 Balance of Payments crisis."},
+{"id":42,"part":"P2T","type":"trick","diff":"hard","q":"The WTO's Appellate Body has been non-functional since December 2019. What is the direct consequence for India's pending trade disputes?","opts":["India cannot file new disputes at the WTO","India can file disputes but appeals by either party go 'into the void' — there is no functioning second stage of review","The US automatically wins all disputes against India","India must use the ICJ instead"],"ans":1,"exp":"The WTO's two-stage dispute settlement (Panel → Appellate Body) is broken at the second stage. Any party to a dispute can block the Panel ruling by appealing to a non-functioning Appellate Body — creating 'appeals into the void' that serve as a de facto veto on WTO rulings."},
+{"id":43,"part":"P2T","type":"trick","diff":"hard","q":"India holds what percentage of IBRD (World Bank) voting power, and what is the US share?","opts":["India: 5.5%; US: 10%","India: 2.96%; US: ~16.09%","India: 4.2%; US: 20%","India: 1.8%; US: 12%"],"ans":1,"exp":"India holds 2.96% of IBRD voting power; the US holds ~16.09% — giving the US a de facto veto since major decisions require an 85% majority. India graduated from IDA (concessional) eligibility around 2014 and now operates primarily as an IBRD and IFC client."},
+{"id":44,"part":"P2T","type":"direct","diff":"easy","q":"India's Global Innovation Index (GII) 2025 rank was:","opts":["52nd","45th","38th","31st"],"ans":2,"exp":"India ranked 38th globally in GII 2025 (WIPO), up from 81st in 2015 — a 43-rank climb in a decade. India is 1st in Central and Southern Asia."},
+{"id":45,"part":"P2T","type":"trick","diff":"hard","q":"Which of the following is India's STRONGEST dimension in GII 2025, and which is the WEAKEST?","opts":["Strongest: Institutions (58th); Weakest: Knowledge & Technology Outputs (22nd)","Strongest: Knowledge & Technology Outputs (22nd); Weakest: Business Sophistication (64th)","Strongest: Market Sophistication (38th); Weakest: Infrastructure (61st)","Strongest: Business Sophistication (64th); Weakest: Market Sophistication (38th)"],"ans":1,"exp":"India's GII 2025 rankings by pillar: Knowledge & Technology Outputs = 22nd (strongest); Market Sophistication = 38th; Business Sophistication = 64th (weakest — a key structural gap). Infrastructure = 61st; Institutions = 58th."},
+{"id":46,"part":"P2T","type":"direct","diff":"easy","q":"The 'Bali Peace Clause' (2013) in WTO protects India's:","opts":["IT exports from digital trade taxes","Public Stockholding (MSP-based procurement) programmes from WTO subsidy ceiling challenges","Steel exports from anti-dumping duties","Pharmaceutical exports under compulsory licensing"],"ans":1,"exp":"The Bali Peace Clause (2013) provides India (and other developing countries) a temporary shield against WTO challenges to their public stockholding/MSP-based food procurement programmes. A 'permanent solution' remains elusive — this is the most exam-critical WTO-India tension."},
+{"id":47,"part":"P2S","type":"direct","diff":"easy","q":"The SDGs were adopted by the UN General Assembly on:","opts":["25 September 2015","1 January 2016","25 September 2000","26 January 2015"],"ans":0,"exp":"The 17 SDGs were adopted by 193 UN member states at the UNGA on 25 September 2015, as part of the 2030 Agenda for Sustainable Development — succeeding the MDGs (2000-2015)."},
+{"id":48,"part":"P2S","type":"trick","diff":"hard","q":"The SDG India Index 2023-24 covers how many goals, targets, and indicators respectively?","opts":["17 goals / 169 targets / 231 indicators (same as the global framework)","16 goals / 70 targets / 113 indicators","17 goals / 54 targets / 100 indicators","16 goals / 70 targets / 306 indicators"],"ans":1,"exp":"The SDG India Index 2023-24 covers 16 goals (Goal 14 excluded from composite), 70 targets, and 113 indicators — aligned to MoSPI's National Indicator Framework. The 306-indicator figure refers to the NIF-SDG (MoSPI's broader national indicator framework), not the Index."},
+{"id":49,"part":"P2S","type":"trick","diff":"hard","q":"Why is Goal 14 (Life Below Water) excluded from the SDG India Index composite score?","opts":["Goal 14 data is unavailable in India","Goal 14 is relevant only to the 9 coastal states, making a composite score unfair for landlocked states","Goal 14 is already included in Goal 13 (Climate Action)","NITI Aayog decided Goal 14 is not a priority for India"],"ans":1,"exp":"Goal 14 is excluded from the composite score because it is relevant only to the 9 coastal states. Including it would disadvantage all landlocked states in a composite comparison. All states are therefore scored on 16 goals (1-13 and 15-17)."},
+{"id":50,"part":"P2S","type":"direct","diff":"easy","q":"India's composite SDG India Index score in 2023-24 was:","opts":["57 out of 100","66 out of 100","71 out of 100","78 out of 100"],"ans":2,"exp":"India's composite SDG India Index score was 71 in 2023-24, up from 66 in 2020-21 and 57 in the 2018 Baseline. This consistent improvement is a key government talking point."},
+{"id":51,"part":"P2S","type":"trick","diff":"hard","q":"In the SDG India Index, a state with a composite score of 72 is classified as:","opts":["Achiever","Front Runner","Performer","Aspirant"],"ans":1,"exp":"The four categories are: Achiever (≥100), Front Runner (65-99), Performer (50-64), Aspirant (<50). A score of 72 falls squarely in the Front Runner category (65-99)."},
+{"id":52,"part":"P2S","type":"analytical","diff":"hard","q":"India's SDG financing gap is estimated at USD 2.5-3 trillion by 2030 (NITI Aayog). What is the primary implication for SDG implementation strategy?","opts":["India should abandon several SDG targets as unachievable","SDG achievement requires massive private sector mobilisation and innovative financing — not just government budget allocation","India should seek more ODA from developed countries to fill the gap","The Finance Commission should be given SDG-specific allocation mandates"],"ans":1,"exp":"A USD 2.5-3 trillion gap that government budgets cannot fill means SDG achievement fundamentally depends on blended finance, PPP models, green bonds, DFI lending, and private investment — not just public expenditure. This is why SDG 17 (Partnerships) and DPI-enabled private-sector participation are so central to India's SDG strategy."},
+{"id":53,"part":"P2S","type":"direct","diff":"easy","q":"Which country/body developed the SDG India Index in collaboration with NITI Aayog?","opts":["World Bank and IMF","MoSPI, United Nations (multiple agencies), and GIZ (Germany)","UNDP alone","Planning Commission and NSSO"],"ans":1,"exp":"The SDG India Index was developed by NITI Aayog in collaboration with MoSPI, multiple UN agencies (UNDP, UNICEF, WHO, FAO, UN Women, WFP, UN Habitat, ILO, UNFPA), and GIZ (Deutsche Gesellschaft für Internationale Zusammenarbeit)."},
+{"id":54,"part":"P3S","type":"direct","diff":"easy","q":"The Indian Space Policy 2023 was notified on:","opts":["1 January 2023","6 April 2023","15 August 2023","1 July 2023"],"ans":1,"exp":"The Indian Space Policy 2023 was notified on 6 April 2023. It created IN-SPACe as the single-window regulator for Non-Governmental Entities (NGEs) in the space sector."},
+{"id":55,"part":"P3S","type":"trick","diff":"hard","q":"What is the difference between NSIL and IN-SPACe?","opts":["NSIL regulates private space companies; IN-SPACe commercially exploits ISRO technologies","NSIL is ISRO's commercial arm (transfers technology, commercialises launches); IN-SPACe is the single-window regulator/promoter for private sector entry","Both are regulatory bodies, but NSIL handles satellites while IN-SPACe handles launch vehicles","IN-SPACe was abolished and replaced by NSIL in 2023"],"ans":1,"exp":"NSIL (established March 2019) is ISRO's wholly-owned commercial company — it transfers technologies and markets launch services. IN-SPACe (established under the 2023 Space Policy) is the independent regulator and promoter for private sector/NGE activities. One is the commercial arm of government; the other is the regulator for the private sector."},
+{"id":56,"part":"P3S","type":"date","diff":"med","q":"On what date were the four Gaganyaan astronaut-designates announced by PM Modi?","opts":["15 January 2024","27 February 2024","15 August 2023","30 December 2024"],"ans":1,"exp":"PM Modi announced the four IAF astronaut-designates (Nair, Krishnan, Pratap, Shukla) at VSSC (Vikram Sarabhai Space Centre, Thiruvananthapuram) on 27 February 2024."},
+{"id":57,"part":"P3S","type":"trick","diff":"hard","q":"What is the role of 'Vyommitra' in the Gaganyaan programme?","opts":["The name of Gaganyaan's first crewed mission","A half-humanoid robot that simulates crew functions and will fly on the first uncrewed test flight","The ground control system for Gaganyaan","The name of the Crew Escape System"],"ans":1,"exp":"Vyommitra is ISRO's half-humanoid robot (with female features) designed to simulate crew functions, monitor spacecraft conditions, operate switches, and communicate with ground controllers. It will fly on the first uncrewed mission (G1) before actual astronauts fly."},
+{"id":58,"part":"P3S","type":"date","diff":"med","q":"Axiom Mission 4 (Ax-4) launched on what date, and who was India's astronaut?","opts":["10 June 2025; Prasanth Balakrishnan Nair as Commander","25 June 2025; Shubhanshu Shukla as Mission Pilot","1 July 2025; Angad Pratap as Mission Specialist","15 June 2025; Ajit Krishnan as backup pilot"],"ans":1,"exp":"Ax-4 launched on 25 June 2025 (after delays from the original 10 June date). Group Captain Shubhanshu Shukla served as Mission Pilot (second-in-command). Group Captain Nair was the designated BACKUP, not the primary astronaut on Ax-4."},
+{"id":59,"part":"P3S","type":"trick","diff":"hard","q":"Shubhanshu Shukla's flight on Ax-4 made him the second Indian to travel to space. Who was the first, and in what year?","opts":["Kalpana Chawla, 1997","Rakesh Sharma, 1984","Sunita Williams, 2007","Ravish Malhotra, 1986"],"ans":1,"exp":"Rakesh Sharma flew aboard the Soviet Soyuz T-11 spacecraft to the Salyut 7 space station in 1984 — making him the first Indian in space. Kalpana Chawla and Sunita Williams were Indian-American NASA astronauts. Shukla is the first Indian to visit the ISS."},
+{"id":60,"part":"P3S","type":"direct","diff":"easy","q":"Aditya-L1 reached its destination on which date and what is that destination?","opts":["2 September 2023; reached Low Earth Orbit","6 January 2024; reached Halo orbit around Lagrange Point 1 (L1)","1 April 2024; reached a Sun-synchronous orbit","6 January 2024; landed on the Moon's far side"],"ans":1,"exp":"Aditya-L1 was launched on 2 September 2023 and reached its final Halo orbit around Lagrange Point 1 (approximately 1.5 million km from Earth) on 6 January 2024. L1 provides an unobstructed, continuous view of the Sun."},
+{"id":61,"part":"P3S","type":"trick","diff":"hard","q":"What makes NISAR (launched July 2025) unique in the history of Earth observation satellites?","opts":["It is the first jointly operated satellite between any two countries","It is the world's first dual-frequency SAR satellite (L-band from NASA + S-band from ISRO)","It is the first satellite launched on GSLV Mk III","It has the largest solar panels ever deployed on an Indian satellite"],"ans":1,"exp":"NISAR is the world's first satellite to carry both L-band and S-band Synthetic Aperture Radar. L-band (NASA) penetrates thick vegetation; S-band (ISRO) is better for soil moisture and polar regions. This dual-frequency capability allows comprehensive Earth surface change monitoring."},
+{"id":62,"part":"P3S","type":"trick","diff":"hard","q":"Why was SpaDex (launched December 2024) strategically important for future ISRO missions?","opts":["It tested India's first space telescope","It demonstrated in-space docking technology, which is a prerequisite for Chandrayaan-4 (sample return) and the Bharatiya Antariksh Station","It validated the HLVM3 rocket design for Gaganyaan","It deployed India's first commercial communication satellite constellation"],"ans":1,"exp":"SpaDex demonstrated in-space docking — the ability to connect two spacecraft in orbit. Chandrayaan-4 requires docking in lunar orbit to transfer lunar samples from an Ascent Module to an Earth Return Module. The BAS (Indian Space Station) will require multiple docking operations to assemble modules."},
+{"id":63,"part":"P3S","type":"direct","diff":"easy","q":"Chandrayaan-3 achieved a historic first by:","opts":["Being the first spacecraft to orbit the Moon without landing","Being the first soft landing near the lunar south pole globally, and only the 4th country to achieve any lunar soft landing","Discovering water ice on the Moon's surface","Bringing back the first lunar soil samples"],"ans":1,"exp":"Chandrayaan-3's Vikram lander soft-landed on 23 August 2023 near the lunar south pole — the first mission globally to achieve this. It also made India the 4th country (after USSR, USA, China) to achieve a lunar soft landing anywhere on the Moon."},
+{"id":64,"part":"P3S","type":"analytical","diff":"hard","q":"India's space economy is currently ~2% of the global market with a 2035 target of 8%. What institutional change was the single most important enabler of this ambition?","opts":["ISRO receiving a larger budget","The 2023 Indian Space Policy opening the sector to Non-Governmental Entities (NGEs) with IN-SPACe as single-window regulator","India joining international space treaties","The success of Chandrayaan-3 attracting foreign investment"],"ans":1,"exp":"The 2023 Space Policy fundamentally changed India's space economy from a purely government-controlled domain to one where private players can enter end-to-end — building satellites, launch vehicles, and ground systems. Without this structural reform, the 8% target would be impossible regardless of ISRO's own performance."},
+{"id":65,"part":"P3B","type":"date","diff":"med","q":"India's bioeconomy reached approximately what size in 2025?","opts":["USD 10 billion","USD 100 billion","USD 195.3 billion","USD 300 billion"],"ans":2,"exp":"India's bioeconomy reached USD 195.3 billion in 2025 (18% growth over 2024's USD 165.75 billion), per the India Bioeconomy Report 2026 published by BIRAC. The 2030 target is USD 300 billion."},
+{"id":66,"part":"P3B","type":"direct","diff":"easy","q":"The BioE3 Policy approved by the Union Cabinet on 24 August 2024 stands for:","opts":["Biotechnology for Energy, Environment, and Excellence","Biotechnology for Economy, Environment, and Employment","Biotechnology for Engineering, Ecology, and Education","Biotechnology for Exports, Energy, and Entrepreneurship"],"ans":1,"exp":"BioE3 = Biotechnology for Economy, Environment, and Employment. It is India's first comprehensive national biotechnology policy framework explicitly fusing bioscience with AI, engineering, and digital infrastructure."},
+{"id":67,"part":"P3B","type":"trick","diff":"hard","q":"DRR Dhan 100 (GEAC approved, 2022) was significant because it was:","opts":["India's first genetically modified (transgenic) food crop approved for commercial cultivation","India's first genome-edited crop approved — using CRISPR with NO foreign DNA insertion","The first crop approved using nanoparticle technology","A new rice variety developed through conventional breeding that received a GI tag"],"ans":1,"exp":"DRR Dhan 100 is India's first genome-edited crop — it uses CRISPR to edit the rice plant's own DNA without inserting any foreign DNA. This distinguishes it from GM/transgenic crops. It offers reduced GHG emissions and higher yield while not falling under the stricter GM crop regulatory framework."},
+{"id":68,"part":"P3B","type":"trick","diff":"hard","q":"Which COVID-19 vaccine was the world's first DNA-based vaccine?","opts":["Covaxin (Bharat Biotech/ICMR)","Covishield (AstraZeneca/Serum Institute)","ZyCov-D (Zydus Cadila)","Corbevax (Biological E)"],"ans":2,"exp":"ZyCov-D (developed by Zydus Cadila) was the world's first DNA-based COVID-19 vaccine. Covaxin was an inactivated whole-virion vaccine (developed with ICMR). Covishield was the AstraZeneca-Oxford vaccine (viral vector) licensed to Serum Institute."},
+{"id":69,"part":"P3B","type":"direct","diff":"easy","q":"India is described as the 'pharmacy of the world' based on which pair of figures?","opts":["10% of global generics by value and 30% of vaccines by volume","20% of global generic medicines by volume and 60% of global vaccines by volume","50% of global generics by volume and 20% of vaccines","15% of global medicines and 40% of vaccines by value"],"ans":1,"exp":"India supplies approximately 20% of global generic medicines by volume and 60% of global vaccines by volume — these two statistics together justify the 'pharmacy of the world' descriptor."},
+{"id":70,"part":"P3B","type":"analytical","diff":"hard","q":"The BioE3 Policy explicitly fuses biotechnology with AI and digital infrastructure. Why is this convergence strategically significant?","opts":["AI can replace laboratory scientists, reducing R&D costs","Biotechnology products inherently require digital marketing platforms","AI accelerates drug discovery (protein folding, molecular simulation), synthetic biology design, and biomanufacturing process optimization — compressing the timeline from lab to market","This is primarily a branding exercise with no substantive technological implications"],"ans":2,"exp":"AI tools like protein-structure prediction (AlphaFold) have revolutionized drug discovery by predicting how proteins fold — a step that previously took years. AI is also used for synthetic biology design (DNA sequence optimization), bioreactor process control, and clinical trial design. BioE3's convergence thesis is that India can leapfrog by building bio+AI infrastructure together rather than sequentially."},
+{"id":71,"part":"P3I","type":"direct","diff":"easy","q":"The National IPR Policy was notified on which date, and which ministry administers it?","opts":["12 May 2016; Ministry of Science and Technology","12 May 2016; DPIIT (Department for Promotion of Industry and Internal Trade) through CIPAM","1 April 2017; Ministry of Commerce and Industry","15 August 2016; PMO through NITI Aayog"],"ans":1,"exp":"The National IPR Policy was notified on 12 May 2016. It is administered by CIPAM (Cell for IPR Promotion and Management) under DPIIT (formerly DIPP), which sits under the Ministry of Commerce and Industry."},
+{"id":72,"part":"P3I","type":"trick","diff":"hard","q":"Which type of intellectual property has potentially UNLIMITED duration?","opts":["Patent (can be renewed indefinitely)","Trademark (renewable every 10 years indefinitely)","Copyright (life + 60 years, then public domain)","Industrial Design (10 + 5 years maximum)"],"ans":1,"exp":"A Trademark can be renewed every 10 years indefinitely — as long as fees are paid and the mark continues to be used in commerce, the protection never expires. Coca-Cola's trademark, for example, is over 130 years old. Patents have a hard 20-year limit; copyright expires; industrial designs have a maximum 15-year period in India."},
+{"id":73,"part":"P3I","type":"trick","diff":"hard","q":"The Novartis v. Union of India (2013) Supreme Court judgment is significant because:","opts":["It held that all pharmaceutical patents are invalid in India","It upheld Section 3(d) of the Patents Act as TRIPS-compliant, denying Novartis a patent for imatinib mesylate (Glivec) as it failed the 'enhanced efficacy' test","It granted a compulsory licence for Novartis's cancer drug","It ruled that India must eliminate Section 3(d) to comply with the US-India Trade Agreement"],"ans":1,"exp":"The SC upheld Section 3(d), ruling that Novartis's beta-crystalline form of imatinib mesylate did not show 'significantly enhanced efficacy' over the known substance, and therefore could not be patented under Indian law. The Court also held that Section 3(d) is TRIPS-compliant because TRIPS sets minimum standards; countries may impose stricter patentability thresholds."},
+{"id":74,"part":"P3I","type":"direct","diff":"easy","q":"India's first and so far only granted Compulsory Licence was for which drug, and who received it?","opts":["Tenofovir (HIV drug); given to Cipla","Sorafenib/Nexavar (kidney cancer drug); given to Natco Pharma","Imatinib/Glivec (leukemia drug); given to Dr. Reddy's","Erlotinib/Tarceva (lung cancer drug); given to Strides Pharma"],"ans":1,"exp":"In 2012, the Controller of Patents granted India's only CL to Natco Pharma to manufacture Sorafenib (Bayer's Nexavar, for kidney cancer). Bayer priced Nexavar at ~₹2.8 lakh/month; Natco priced the generic at ~₹8,800/month. Royalty: 6% of net sales."},
+{"id":75,"part":"P3I","type":"trick","diff":"hard","q":"What is 'evergreening' in pharmaceutical patents, and which provision of Indian law directly addresses it?","opts":["Evergreening is the practice of pricing drugs very high; addressed by Section 84 (Compulsory Licensing)","Evergreening is the practice of making minor changes to known substances to extend patent life; addressed by Section 3(d) of the Patents Act 1970","Evergreening is traditional knowledge appropriation; addressed by the TKDL","Evergreening is market exclusivity beyond 20 years; addressed by Section 92 (emergency CL)"],"ans":1,"exp":"Evergreening = making minor, non-therapeutic modifications (new salt, polymorph, formulation) to an already-patented drug molecule to obtain a new 20-year patent, extending market exclusivity. Section 3(d) bars such patents unless the new form shows 'significantly enhanced efficacy' over the known substance."},
+{"id":76,"part":"P3I","type":"trick","diff":"hard","q":"The TKDL (Traditional Knowledge Digital Library) was created to combat biopiracy, and was opened to PUBLIC access in which year?","opts":["2001 (when it was created)","2008 (when it was first shared with patent offices)","2016 (alongside the National IPR Policy)","2022"],"ans":3,"exp":"TKDL was created by CSIR+DST/DBT and originally shared with patent offices (USPTO, EPO, JPO) to prevent biopiracy. It was only opened to PUBLIC access in 2022 — allowing civil society and generic companies to use it as prior-art for patent challenges. The distinction between 'created' and 'public access' is a common exam trap."},
+{"id":77,"part":"P3I","type":"analytical","diff":"hard","q":"Under Section 84 of the Patents Act, what are the THREE grounds on which a Compulsory Licence can be applied for (after 3 years from patent grant)?","opts":["Drug is too expensive; drug is not sold in India; drug patent is older than 10 years","Reasonable public requirements not satisfied; invention not available at reasonably affordable price; invention not being 'worked' in India","Patent holder is a foreign company; no Indian company makes the drug; patient demand is high","Government emergency declared; drug is on Essential Medicines List; patent is held by a company with market dominance"],"ans":1,"exp":"The three grounds under Section 84: (a) reasonable requirements of the public with respect to the invention have not been satisfied; (b) the invention is not available at a reasonably affordable price; (c) the invention is not being 'worked' in India. All three are independent grounds — any one is sufficient."},
+{"id":78,"part":"P3I","type":"direct","diff":"easy","q":"The PPV&FR Act 2001 (Plant Variety Protection and Farmers' Rights Act) is unique because it:","opts":["Allows farmers to be sued for saving seeds of protected varieties","Recognises Farmers' Rights — including the right to save, use, sow, resow, exchange, share, and sell protected varieties","Gives plant breeders 30 years of protection, longer than regular patents","Was the first IP law in Asia covering plant varieties"],"ans":1,"exp":"The PPV&FR Act 2001 is globally notable for explicitly recognising Farmers' Rights — farmers can save, use, sow, resow, exchange, share, and sell seeds of protected varieties (except branded seed under a registered trademark). This balances breeders' IP rights with traditional farmer practices."},
+{"id":79,"part":"P3I","type":"trick","diff":"hard","q":"The IPAB (Intellectual Property Appellate Board) was abolished in 2021. What was the consequence?","opts":["IP appeals now go to the Supreme Court directly","IPAB's functions were transferred to High Courts via the Tribunals Reforms Act, 2021","A new NIPAB (National IP Appellate Board) replaced it with expanded powers","All pending IP appeals were automatically dismissed"],"ans":1,"exp":"The Tribunals Reforms Act, 2021 dissolved the IPAB and transferred its functions to High Courts. This was seen as both streamlining (less bureaucracy) and a burden-adding change (already overburdened High Courts now handle specialist IP matters)."},
+{"id":80,"part":"P3D","type":"direct","diff":"easy","q":"NeGP was approved in which year, and what is its vision statement's core phrase?","opts":["2001; 'digital empowerment of all citizens'","2006; 'all Government services accessible to the common man in his locality through common service delivery outlets'","2010; 'paperless governance by 2015'","2008; 'broadband connectivity to all gram panchayats'"],"ans":1,"exp":"NeGP was approved in May 2006. Its official vision: 'Make all Government services accessible to the common man in his locality, through common service delivery outlets and ensure efficiency, transparency, and reliability of such services at affordable costs.'"},
+{"id":81,"part":"P3D","type":"trick","diff":"hard","q":"NeGP's architectural principle is described as 'centralised initiative, decentralised implementation.' What does this mean in practice?","opts":["The Central Government develops all e-governance applications while states only collect data","The Centre builds common infrastructure (SWAN, SDC, NSDG, CSCs) while state governments develop their own Mission Mode Projects using that shared infrastructure","All e-governance decisions are made in Delhi and executed by district collectors","The Centre centralizes all state IT budgets and then redistributes them"],"ans":1,"exp":"The Centre provides the shared plumbing (connectivity via SWAN, storage via SDCs, the integration layer via NSDG, and last-mile access via CSCs). States then build their own 'appliances' (MMPs — Mission Mode Projects like e-district, revenue management systems) on top of this shared infrastructure."},
+{"id":82,"part":"P3D","type":"trick","diff":"hard","q":"SWAN (State Wide Area Network) is a government network. Why is this preferable to states using the public internet for inter-governmental data?","opts":["The public internet is unavailable in rural India","SWAN is a dedicated, secure, high-speed backbone — ensuring data security, QoS guarantees, and resilience for government transactions (like revenue records, ration distribution data) that cannot use unsecured public channels","SWAN is cheaper than commercial internet","SWAN allows satellite connectivity unavailable on public internet"],"ans":1,"exp":"Government-to-government data (revenue records, beneficiary databases, subsidy transfers) requires security, guaranteed bandwidth, and resilience that the public internet cannot reliably provide. SWAN is a dedicated government intranet at minimum 2 Mbps at block level — enabling secure, real-time data exchange between district offices and state capitals."},
+{"id":83,"part":"P3D","type":"direct","diff":"easy","q":"As of October 2024, how many CSCs (Common Service Centres) are functional in India, and how many are at gram panchayat level?","opts":["2 lakh total; 1.5 lakh at GP level","5.84 lakh total; 4.63 lakh at GP level","3 lakh total; 2.5 lakh at GP level","8 lakh total; 6 lakh at GP level"],"ans":1,"exp":"As of October 2024, more than 5.84 lakh CSCs are functional across India, including 4.63 lakh at the gram panchayat level — one of the world's largest government service delivery networks operated on a PPP model through Village Level Entrepreneurs (VLEs)."},
+{"id":84,"part":"P3D","type":"direct","diff":"easy","q":"Digital India was launched on which date?","opts":["1 April 2015","1 July 2015","15 August 2015","26 January 2016"],"ans":1,"exp":"Digital India was launched on 1 July 2015. It was subsequently extended with a ₹14,904 crore outlay for 2021-22 to 2025-26."},
+{"id":85,"part":"P3D","type":"trick","diff":"hard","q":"What are the THREE pillars of Digital India?","opts":["Connectivity, Literacy, and Security","Digital Infrastructure as a Utility to Every Citizen; Governance and Services on Demand; Digital Empowerment of Citizens","BharatNet, UPI, and DigiLocker","e-Governance, AI, and Cybersecurity"],"ans":1,"exp":"The three official pillars of Digital India are: (1) Digital Infrastructure as a Utility to Every Citizen, (2) Governance and Services on Demand, and (3) Digital Empowerment of Citizens. These map to infrastructure, government services, and citizen capability respectively."},
+{"id":86,"part":"P3D","type":"date","diff":"med","q":"What was UPI's total transaction volume and value in FY2024-25?","opts":["100 billion transactions; ₹150 lakh crore","185.85 billion transactions; ₹260.56 lakh crore","250 billion transactions; ₹400 lakh crore","50 billion transactions; ₹80 lakh crore"],"ans":1,"exp":"UPI recorded 185.85 billion transactions worth ₹260.56 lakh crore in FY2024-25 — a 42% volume growth and 30% value growth over FY2024. UPI accounted for 81% of India's digital payments and 49% of global real-time payments in 2023."},
+{"id":87,"part":"P3D","type":"trick","diff":"hard","q":"The Aadhaar Act 2016 was partly struck down by the Supreme Court in 2018 (Justice K.S. Puttaswamy case). What specifically was ruled unconstitutional?","opts":["The entire Aadhaar system was declared unconstitutional","Mandatory Aadhaar for accessing private services (like mobile SIMs and bank accounts) was ruled unconstitutional, while Aadhaar for government welfare schemes remained valid","Biometric data collection was ruled a violation of the Right to Privacy","Children under 18 cannot be enrolled in Aadhaar"],"ans":1,"exp":"The 9-judge SC bench upheld Aadhaar for government welfare delivery (subsidies, DBT) but ruled that *mandatory* Aadhaar for *private* purposes (mobile SIMs, private bank accounts, school admissions) is unconstitutional, as it would give the State excessive surveillance power over private life."},
+{"id":88,"part":"P3D","type":"direct","diff":"easy","q":"How many users did DigiLocker have and how many digital documents had it issued as of June 2025?","opts":["20 crore users; 200 crore documents","53.92 crore users; 967 crore documents","100 crore users; 500 crore documents","30 crore users; 150 crore documents"],"ans":1,"exp":"DigiLocker had 53.92 crore users and had issued 967 crore digital documents as of June 2025 (MeitY March 2026 data)."},
+{"id":89,"part":"P3D","type":"trick","diff":"hard","q":"BHASHINI supports 35+ languages with 1,600+ AI models. Under which government mission is it implemented?","opts":["IndiaAI Mission","National Language Translation Mission (NLTM) under MeitY","PM SHRI Schools language programme","Digital India BHARAT initiative"],"ans":1,"exp":"BHASHINI (BHASHa INterface for India) was launched in 2022 under the National Language Translation Mission (NLTM), implemented by the Digital India BHASHINI Division under MeitY. It is separate from the IndiaAI Mission (which focuses on compute infrastructure, foundation models, and AI startups)."},
+{"id":90,"part":"P3D","type":"analytical","diff":"hard","q":"The JAM-DBT (Jan Dhan-Aadhaar-Mobile + Direct Benefit Transfer) architecture is estimated to have saved USD 27 billion in leakages by 2022. What specific mechanism creates these savings?","opts":["DBT forces beneficiaries to collect subsidies in person, reducing fraud","Aadhaar seeding of bank accounts eliminates ghost beneficiaries (duplicate/non-existent/deceased persons) and ensures payments go directly to verified individuals without intermediary leakage","UPI reduces transaction fees, and the savings are counted as 'leakage reduction'","Jan Dhan accounts have zero minimum balance, reducing bank charges on beneficiaries"],"ans":1,"exp":"The savings come from eliminating 'ghosts' and 'duplicates' — fake or duplicate beneficiary records that were previously exploited by middlemen. Aadhaar biometric seeding of bank accounts ensures only real, verified individuals receive payments. The direct-to-account transfer removes the chain of intermediaries who traditionally siphoned funds at each step."},
+{"id":91,"part":"P3D","type":"direct","diff":"easy","q":"The IndiaAI Mission (launched March 2024) has what outlay, and what is its primary infrastructure target?","opts":["₹5,000 crore; 5,000 GPU compute capacity","₹10,372 crore; 10,000+ GPU compute capacity","₹25,000 crore; 100,000 GPU compute capacity","₹2,000 crore; 2,000 quantum computing qubits"],"ans":1,"exp":"The IndiaAI Mission was launched by the Cabinet in March 2024 with a ₹10,372 crore outlay. Its primary infrastructure target is a 10,000+ GPU compute capacity as a shared AI innovation ecosystem accessible to startups, researchers, and government."},
+{"id":92,"part":"P3D","type":"trick","diff":"hard","q":"BharatNet's target is to connect 2.5 lakh gram panchayats. As of January 2025, how many had been connected, and what is the primary technology used?","opts":["1 lakh GPs; primarily satellite","2.18 lakh GPs; primarily Optical Fibre Cable (OFC)","2.5 lakh GPs (target complete); primarily 5G","1.5 lakh GPs; primarily VSAT"],"ans":1,"exp":"BharatNet had connected 2.18 lakh gram panchayats by January 2025, using approximately 6.92 lakh km of OFC as the primary medium. Satellite and radio serve difficult terrain (hills, forests) as secondary technologies. BharatNet Phase III proposes satellite for the remaining ~20% hard-to-reach GPs."},
+{"id":93,"part":"P1","type":"trick","diff":"hard","q":"The Aspirational Districts Programme (ADP) and Aspirational Blocks Programme (ABP) both use which operational model?","opts":["Central Government officers replace district/block level officials","A 'convergence, collaboration, and competition' model where local administrators drive data-based interventions ranked on a live dashboard","State governments receive block grants to implement as they see fit","NITI Aayog directly implements all schemes in identified districts/blocks"],"ans":1,"exp":"Both programmes use the '3C' model: Convergence (of existing schemes rather than new money), Collaboration (between Centre, state, and district), and Competition (monthly rankings on a digital dashboard — Champions of Change — that drive performance improvement). District Collectors/Block officers are the implementation drivers."},
+{"id":94,"part":"P1","type":"date","diff":"med","q":"What are the 3 quantitative 2030 targets from India's original 2015 NDC (INDC)?","opts":["40% non-fossil installed capacity / 33-35% emissions intensity reduction / 2.5-3 BT carbon sink","50% non-fossil / 45% intensity / 3 BT carbon sink","500 GW non-fossil / 1 BT emissions reduction / Net-Zero 2070","40% non-fossil / 45% intensity / 3.5-4 BT carbon sink"],"ans":0,"exp":"The original 2015 NDC had 3 quantitative targets: (1) 40% non-fossil installed capacity by 2030, (2) 33-35% emissions intensity reduction over 2005 levels by 2030, (3) 2.5-3 BT CO₂eq carbon sink. NDC 2022 raised these to 50%/45%; NDC 3.0 raised to 60%/47%/3.5-4 BT."},
+{"id":95,"part":"P2E","type":"trick","diff":"hard","q":"Under the Biological Diversity Amendment Act 2023, what change was made that most directly reduced protection for biodiversity?","opts":["India withdrew from the Convention on Biological Diversity (CBD)","Offences under the Biological Diversity Act 2002 were decriminalised — criminal penalties replaced with monetary fines","NBWL was dissolved and its functions transferred to MoEFCC","Foreign companies were permitted to access Indian biological resources without any benefit sharing"],"ans":1,"exp":"The most significant change was decriminalisation — replacing criminal penalties (imprisonment) with monetary fines. Critics argue this weakens deterrence against biopiracy and commercialisation of biological resources without fair benefit sharing. The Amendment also modified ABS (Access and Benefit Sharing) obligations, reducing the burden on AYUSH sector users and seed companies."},
+{"id":96,"part":"P2T","type":"trick","diff":"hard","q":"India's net FDI inflows in FY2024-25 fell to approximately USD 1 billion — near a record low. Yet India was described as the 'world's largest destination for Greenfield digital investments.' How are both true?","opts":["These are contradictory — one figure must be wrong","Net FDI = gross inflows minus repatriations/divestments. Despite strong Greenfield commitments (which take years to materialize as actual inflows), large outflows from earlier investments dragged the NET figure down","Greenfield investments are counted separately from FDI in India's BoP methodology","The data refers to different fiscal years"],"ans":1,"exp":"Net FDI = gross inflows minus repatriation, divestment by foreigners, and outward Indian FDI. In FY25, repatriation/divestment was large relative to inflows. Greenfield commitments (announcement of new investments) are different from actual capital flows — they can take 3-7 years to materialize as money on the ground."},
+{"id":97,"part":"P2E","type":"direct","diff":"easy","q":"The National Clean Air Programme (NCAP), launched in January 2019, targets which cities and sets what PM reduction target by when?","opts":["50 cities; 25% PM reduction by 2024","131 non-attainment cities; 40% reduction in PM10 and PM2.5 by 2026","200 cities; 50% PM reduction by 2030","All state capitals; 30% reduction by 2025"],"ans":1,"exp":"NCAP (January 2019) covers 131 non-attainment cities (those consistently failing National Ambient Air Quality Standards) with a target of 40% reduction in PM10 and PM2.5 concentrations by 2026."},
+{"id":98,"part":"P3B","type":"direct","diff":"easy","q":"The National Biofoundry Network was launched in August 2025 bringing together how many institutions?","opts":["3","6","10","12"],"ans":1,"exp":"India's first National Biofoundry Network (NBN), launched in August 2025 under the BioE3 Policy, brings together six premier biotechnology institutions into a single collaborative platform."},
+{"id":99,"part":"P3I","type":"trick","diff":"hard","q":"India's Doha Declaration on TRIPS and Public Health (2001) position is directly relevant to which domestic IP provision?","opts":["Section 3(d) anti-evergreening provision","Sections 84-92 Compulsory Licensing provisions","PPV&FR Act farmers' rights provisions","The TKDL's legal standing in patent challenges"],"ans":1,"exp":"The Doha Declaration (2001) confirmed WTO members' right to use Compulsory Licensing (and other TRIPS flexibilities) to protect public health. This is the international legal foundation for India's Sections 84-92 CL provisions. The Natco-Nexavar 2012 case was India's practical application of this right."},
+{"id":100,"part":"P1","type":"direct","diff":"easy","q":"The NIF-SDG maintained by MoSPI contains how many national indicators, compared to 231 unique global SDG indicators?","opts":["231 (exactly matching global)","169 (one per target)","306 national indicators","450 disaggregated indicators"],"ans":2,"exp":"MoSPI's National Indicator Framework (NIF-SDG) tracks 306 national indicators — more than the global 231 unique indicators because India adds disaggregations by state, gender, and social category to the global framework."},
+{"id":101,"part":"P1","type":"trick","diff":"hard","q":"The 16th Finance Commission has been constituted for FY2026-27 onwards. What was the tax devolution amount to states in Budget 2026-27?","opts":["₹10 lakh crore","₹12 lakh crore","₹15,26,255 crore","₹8 lakh crore"],"ans":2,"exp":"Budget 2026-27 pegged tax devolution to states at ₹15,26,255 crore, with an additional ₹10,94,514 crore in grants and loans (including ₹1,85,000 crore as capital expenditure loans to states)."},
+{"id":102,"part":"P3S","type":"trick","diff":"hard","q":"The IN-SPACe-SIDBI Venture Capital Fund of ₹1,000 crore was operationalised on which date?","opts":["6 April 2023 (alongside Indian Space Policy)","27 February 2024 (Gaganyaan astronaut announcement)","10 November 2025","25 June 2025 (Ax-4 launch)"],"ans":2,"exp":"The ₹1,000 crore IN-SPACe-SIDBI Venture Capital Fund (Cabinet approved October 2024) was operationalised via a formal agreement between IN-SPACe and SIDBI Venture Capital Limited on 10 November 2025."},
+{"id":103,"part":"P2T","type":"analytical","diff":"hard","q":"India imports ~87% of its crude oil, yet rejected the description of itself as 'energy-import dependent' at global forums. What is India's strategic counter-narrative?","opts":["India has large undiscovered oil reserves that make import dependence temporary","India's energy security is diversified across multiple suppliers, and its coal self-sufficiency means overall energy import dependence is lower than crude oil import figures suggest; additionally, rapid RE expansion is reducing oil demand growth","India's remittances from the Gulf cover the oil import bill, making it effectively energy self-sufficient","India has accumulated enough forex reserves to pay for 30 years of oil imports"],"ans":1,"exp":"India's counter-narrative has three elements: (1) supplier diversification (no single country dominates — US, Russia, Middle East, Africa all supply); (2) coal self-sufficiency means India doesn't import its primary electricity fuel; (3) the 500 GW RE target and EV push will structurally reduce oil demand. The Panchamrit/NDC framework is partly a claim to energy-transition credibility that offsets import-dependence vulnerability."},
+{"id":104,"part":"P1","type":"direct","diff":"easy","q":"What does the abbreviation CBDR-RC stand for in India's climate diplomacy?","opts":["Carbon Budget Distribution and Reduction — Regulatory Compliance","Common but Differentiated Responsibilities and Respective Capabilities","Collective Burden Distribution and Resource Contribution","Carbon-Based Development Rights and Resource Conservation"],"ans":1,"exp":"CBDR-RC = Common but Differentiated Responsibilities and Respective Capabilities. This is the foundational principle of the UNFCCC: all countries share responsibility for climate change, but developed nations (who caused most historical emissions) have greater responsibilities and capabilities to act first and finance others."},
+{"id":105,"part":"P3D","type":"trick","diff":"hard","q":"UMANG (Unified Mobile Application for New-Age Governance) as of March 2026 provides how many government services in how many Indian languages?","opts":["500 services in 10 languages","1,200 services in 15 languages","2,446 services in 23 Indian languages","3,000 services in 30 languages"],"ans":2,"exp":"As of MeitY's March 2026 data, UMANG provides 2,446 government services in 23 Indian languages with 10.51 crore registered users and 741 crore transactions. It is India's single government 'super-app.'"},
+{"id":106,"part":"P2E","type":"trick","diff":"hard","q":"India's National Green Hydrogen Mission (2023) targets production of 5 MMTPA by 2030. What does MMTPA stand for and what is the government outlay?","opts":["Million Metric Tonnes Per Annum; ₹10,000 crore","Million Metric Tonnes Per Annum; ₹19,744 crore","Mega Megawatt Total Power Annually; ₹25,000 crore","Maximum Molecular Tonnes Processed Annually; ₹5,000 crore"],"ans":1,"exp":"MMTPA = Million Metric Tonnes Per Annum. The National Green Hydrogen Mission (2023) targets 5 MMTPA green hydrogen production by 2030 with a ₹19,744 crore initial government outlay, aiming to make India a global green hydrogen export hub."},
+{"id":107,"part":"P1","type":"direct","diff":"easy","q":"The PAT scheme (Perform, Achieve, Trade) falls under which NAPCC Mission?","opts":["National Solar Mission","National Mission for Enhanced Energy Efficiency (NMEEE)","National Mission on Sustainable Habitat","National Water Mission"],"ans":1,"exp":"The PAT scheme — which sets energy consumption targets for energy-intensive industries and allows trading of energy saving certificates — falls under the National Mission for Enhanced Energy Efficiency (NMEEE), the second of the eight NAPCC missions."},
+{"id":108,"part":"P3D","type":"analytical","diff":"hard","q":"India's UPI accounts for 49% of global real-time payment transactions (2023), yet India's per-capita GDP is a fraction of the US or UK. What does this disproportionate DPI adoption reveal about India's development model?","opts":["India's per-capita GDP data is understated","Leapfrogging: India bypassed the credit-card/cheque stage of financial infrastructure (which most developed economies built over decades) and went directly to mobile-based instant payments — a capability gap that is now a competitive advantage","India's large population skews global percentages, but per-capita UPI usage is low","This is an anomaly that will self-correct as incomes rise"],"ans":1,"exp":"This is the canonical 'leapfrogging' example in development economics. Countries that lack established infrastructure (credit cards, point-of-sale terminals) can skip those technologies entirely and jump to superior mobile-first alternatives. India's weak legacy banking infrastructure was an enabler of UPI adoption, not a barrier — similar to Africa leapfrogging landlines for mobile phones."},
+{"id":109,"part":"P2S","type":"trick","diff":"hard","q":"India has submitted how many Voluntary National Reviews (VNRs) to the UN HLPF, and in which years?","opts":["One VNR in 2017","Two VNRs in 2017 and 2020","Three VNRs in 2017, 2020, and 2024","Four VNRs in 2017, 2019, 2021, and 2023"],"ans":2,"exp":"India has submitted three VNRs — in 2017, 2020, and 2024 — making it one of a small group of countries to have submitted three reviews. The 2024 VNR highlighted digital public infrastructure (DPI) and climate action as India's signature SDG contributions."},
+{"id":110,"part":"P3I","type":"trick","diff":"hard","q":"Under the Patents Amendment Rules 2024, Form 27 (Statement of Working of Patents) must now be filed:","opts":["Annually (as it was before 2024)","Once every 3 financial years (changed from annual)","Only when a Compulsory Licence application is filed","Every 5 years at patent renewal"],"ans":1,"exp":"The Patents Amendment Rules 2024 changed Form 27 from annual filing to once every 3 financial years. Critics argue this weakens India's CL regime because the Form 27 data (how much a patent is being 'worked' in India) is the empirical basis for CL applications under Section 84."},
+{"id":111,"part":"P1","type":"trick","diff":"hard","q":"In Budget 2026-27, the effective capital expenditure is stated as ₹17.15 lakh crore (4.4% of GDP). The central government's direct capital expenditure figure is lower (~₹11 lakh crore). Why the difference?","opts":["Budget arithmetic error","Effective capex adds grants-in-aid to states for capital asset creation on top of direct central capex — these state-level assets are also treated as effective public investment","The ₹17.15 lakh crore includes private sector PPP investments","The difference represents off-budget borrowings now being consolidated"],"ans":1,"exp":"'Effective capital expenditure' is a Government of India concept that combines direct Central Government capital outlay with grants given to states specifically to create capital assets (roads, schools, hospitals built with central grants). Both create physical assets, so both are counted as 'effective' public capital spending."},
+{"id":112,"part":"P2E","type":"direct","diff":"easy","q":"Mission LiFE was launched by PM Modi at which COP, and what does LiFE stand for?","opts":["COP26 Glasgow; Lifestyle For Earth","COP26 Glasgow; Lifestyle For Environment","COP27 Sharm el-Sheikh; Living in Friendly Environment","COP28 Dubai; Lifestyle For Everyone"],"ans":1,"exp":"Mission LiFE (Lifestyle For Environment) was launched by PM Modi at COP26 (Glasgow, November 2021) — positioned as a mass movement to combat climate change through individual behaviour change rather than only through government policy."},
+{"id":113,"part":"P3B","type":"direct","diff":"easy","q":"What is BIRAC, when was it established, and how many bio-incubation centres does it operate?","opts":["Biotechnology Industry Research Assistance Council; established 2008 by CSIR; 50 centres","Biotechnology Industry Research Assistance Council; established 2012 by DBT; 95 bio-incubation centres","Biomedical Innovation Research and Advancement Council; established 2015 by DST; 30 centres","Bio-Industry Regulatory and Advisory Committee; established 2005 by MoH; 20 centres"],"ans":1,"exp":"BIRAC (Biotechnology Industry Research Assistance Council) was established by DBT (Department of Biotechnology) in 2012. It runs 95 bio-incubation centres nationwide and provides funding, mentorship, and infrastructure to biotech startups, including managing Mission COVID Suraksha (₹900 crore)."},
+{"id":114,"part":"P2T","type":"direct","diff":"easy","q":"Remittances to India in FY2024-25 were approximately:","opts":["USD 85 billion","USD 100 billion","USD 135.4 billion","USD 60 billion"],"ans":2,"exp":"India remained the world's largest recipient of remittances, with inflows reaching USD 135.4 billion in FY2024-25 (per the Economic Survey 2025-26). Remittances are India's second major external-sector pillar alongside the services trade surplus."},
+{"id":115,"part":"P1","type":"trick","diff":"hard","q":"The N.K. Singh Committee (2017) on FRBM recommended a debt-to-GDP target of 60% split as 40% for Centre and 20% for states. What is Budget 2026-27's actual debt-to-GDP ratio, and what is the 2030-31 target?","opts":["50% actual; target 40% by FY31","55.6% actual; target 50% (±1%) by FY30-31","60% actual (NK Singh target already met); no further target","65% actual; target 55% by FY31"],"ans":1,"exp":"Budget 2026-27 shows a Debt-to-GDP ratio of 55.6% (RE FY26: 56.1%). The government's new fiscal prudence path targets 50% (±1 percentage point) by FY 2030-31 — which is more conservative than the NK Singh Committee's recommendation of 60%."},
+{"id":116,"part":"P3S","type":"date","diff":"med","q":"Chandrayaan-3 soft-landed on the lunar south pole on which date?","opts":["14 July 2023 (launch date)","23 August 2023","6 January 2024","2 September 2023"],"ans":1,"exp":"Chandrayaan-3 was launched on 14 July 2023 and achieved a historic soft landing on the lunar south pole on 23 August 2023. The lander was named Vikram; the rover Pragyan."},
+{"id":117,"part":"P2S","type":"analytical","diff":"hard","q":"SDG India Index methodology assigns equal weight to all 16 goal scores in the composite. A state could be an 'Achiever' on SDG 7 (clean energy) but an 'Aspirant' on SDG 2 (hunger). What does this limitation mean for policy?","opts":["The index is fundamentally flawed and should be abandoned","Equal weighting may mask extreme underperformance on critical human development goals (like nutrition) behind strong performance on easier infrastructure targets, meaning the composite score requires disaggregated goal-level analysis for genuine policy use","States should only focus on their weakest SDG to improve their composite score","The solution is to give higher weight to economic SDGs and lower weight to environmental SDGs"],"ans":1,"exp":"This is a methodological limitation of composite indices: averaging can hide extreme disparities. A state that performs well on electrification (SDG 7) may achieve a 'Front Runner' composite score while having severe malnutrition (SDG 2). Policy must therefore look at goal-level scores, not just the composite — a point NITI Aayog itself acknowledges by publishing disaggregated goal scores."},
+{"id":118,"part":"P3D","type":"trick","diff":"hard","q":"ONDC (Open Network for Digital Commerce) is designed to solve which specific problem in India's digital economy?","opts":["High cybercrime rates on e-commerce platforms","Platform concentration risk: the dominance of a few large e-commerce platforms (Flipkart, Amazon) — ONDC creates an open, interoperable protocol where any buyer app can transact with any seller app regardless of platform","High GST rates on online purchases","Lack of logistics infrastructure for e-commerce"],"ans":1,"exp":"ONDC's core innovation is open-protocol interoperability. In a traditional e-commerce model, a seller on Flipkart can only be found by buyers using Flipkart. ONDC decouples the buyer app, seller app, and logistics provider — so a small business on any ONDC-compatible seller app can be found by any buyer on any ONDC-compatible buyer app."},
+{"id":119,"part":"P1","type":"trick","diff":"hard","q":"GST FY2025-26 collections were ₹22+ lakh crore (8.3% growth) DESPITE GST 2.0 rate cuts taking effect in September 2025. How?","opts":["The rate cuts only applied to luxury goods, so revenue impact was minimal","Rate rationalization is expected to generate negative revenue in FY26 and only recover in FY27","Base-broadening and improved compliance offset the rate reduction — more businesses registered and paying GST, and formalisation of previously untaxed economic activity increased the tax base even as rates fell","The government made up the shortfall through higher cess rates on tobacco"],"ans":2,"exp":"This is the classic 'Laffer curve' effect in tax policy: rate cuts can increase total revenue if they bring previously informal/non-compliant activity into the tax net. GST 2.0's rate simplification (from 4 slabs to 2+1) reduced classification disputes and compliance costs, encouraging more businesses to register and comply honestly — expanding the base even as per-unit rates fell."},
+{"id":120,"part":"P3I","type":"direct","diff":"easy","q":"Traditional Knowledge Digital Library (TKDL) was created by which organisations?","opts":["DPIIT and WIPO jointly","CSIR and DST/DBT jointly","Ministry of AYUSH and Ministry of Science","CIPAM and UNESCO"],"ans":1,"exp":"TKDL was created jointly by CSIR (Council of Scientific & Industrial Research) and DST/DBT (Department of Science & Technology / Department of Biotechnology). It digitalized 900+ Ayurvedic formulations from 14 classical texts in 5 international languages."},
+{"id":121,"part":"P2E","type":"trick","diff":"hard","q":"Under GST 2.0 (September 2025), which category of insurance is now EXEMPT from GST?","opts":["All insurance products including corporate liability insurance","Only individual life and health insurance policies (term, ULIP, endowment, family floater) — brought down from 18% to exempt","Only government-sponsored health insurance schemes","Health insurance for senior citizens only"],"ans":1,"exp":"Individual life and health insurance policies — term plans, ULIPs, endowment policies, family floater health insurance — were made fully GST-exempt (down from 18%). Corporate/commercial insurance and group policies are not in this exemption."},
+{"id":122,"part":"P3B","type":"trick","diff":"hard","q":"Ethanol blending in petrol rose from 1.53% (2014) to 15% (2024). Which government target was set and what was the forex saving?","opts":["Target: 25% by 2030; forex saving: ₹50,000 crore","Target: 20% by 2025; forex saving: ₹99,014 crore by 2024","Target: 15% (already achieved); no further target set","Target: 20% by 2030; forex saving: ₹25,000 crore"],"ans":1,"exp":"The government's ethanol blending target is 20% by 2025. The programme saved ₹99,014 crore in foreign exchange and reduced 519 lakh MT of CO₂ emissions by 2024, as per Ministry of Petroleum data. The jump from 1.53% to 15% demonstrates the scale of the achievement."},
+{"id":123,"part":"P1","type":"analytical","diff":"hard","q":"The FRBM Act's 'escape clause' was used extensively during COVID-19 to allow fiscal deficits far above the 3% target. What is the theoretical justification for such escape clauses?","opts":["Governments should never be bound by fiscal rules during elections","During national emergencies, the automatic stabiliser function of government spending (expanding the deficit to support demand) is more important than deficit reduction; rigid adherence to fiscal rules in a recession worsens economic downturns (Keynesian logic)","Fiscal rules are aspirational rather than binding, so escape clauses merely formalise what governments would do anyway","The IMF requires all member countries to have escape clauses in their fiscal legislation"],"ans":1,"exp":"The theoretical basis is Keynesian counter-cyclical fiscal policy. During a demand collapse (COVID lockdowns), private sector spending crashes — government must fill the gap by expanding its own spending even if it means larger deficits. The escape clause provides the legal headroom to do this without technically violating the FRBM Act."},
+{"id":124,"part":"P3S","type":"trick","diff":"hard","q":"SpaDex was launched on 30 December 2024 on which rocket, and what did it demonstrate for the FIRST time for India?","opts":["GSLV Mk III; first demonstration of India's heavy-lift capability","PSLV-C60; first Indian in-space docking technology demonstration","HLVM3; first test of Gaganyaan's orbital module","LVM3; first commercial satellite deployment"],"ans":1,"exp":"SpaDex (Space Docking Experiment) was launched on PSLV-C60 on 30 December 2024 and successfully demonstrated India's first in-space docking technology — the ability to connect two spacecraft in orbit. This capability is essential for Chandrayaan-4's lunar sample return and the Bharatiya Antariksh Station."},
+{"id":125,"part":"P2T","type":"direct","diff":"easy","q":"India's forex reserves as of end-March 2026 stood at approximately:","opts":["USD 550 billion","USD 621 billion","USD 691 billion","USD 750 billion"],"ans":2,"exp":"India's forex reserves stood at USD 691.1 billion as of end-March 2026 (per RBI Annual Report 2025-26), providing approximately 11 months of import cover and 90.3% external debt cover."},
+{"id":126,"part":"P3I","type":"trick","diff":"hard","q":"The Madrid Protocol (India acceded in 2013) allows Indian businesses to:","opts":["Challenge foreign trademark registrations at the WTO","File trademark applications in multiple countries through a single application to WIPO, using their Indian trademark as the base","Register trademarks that are exempt from TRIPS requirements","Sue foreign companies for trademark infringement through Indian courts"],"ans":1,"exp":"The Madrid System (administered by WIPO) allows a trademark owner in any member country to seek protection in up to 130+ member countries through a single international application filed with their national IP office. India's accession in 2013 enables Indian businesses to protect their brands internationally through one filing to WIPO."},
+{"id":127,"part":"P1","type":"trick","diff":"hard","q":"Which GST 2.0 change specifically addresses the 'inverted duty structure' problem in textiles?","opts":["ACs and TVs cut from 28% to 18%","Life insurance exempted from GST","Manmade fibre cut from 18% to 5% and manmade yarn from 12% to 5%","Small cars cut from 28%+cess to 18%"],"ans":2,"exp":"The 'inverted duty structure' means inputs are taxed at higher rates than outputs — creating accumulated input tax credits that distort cashflows. In textiles, manmade fibre (input) was taxed at 18% while fabric (output) was at 5%. GST 2.0 cut manmade fibre to 5% and manmade yarn to 5%, aligning input and output rates."},
+{"id":128,"part":"P2S","type":"direct","diff":"easy","q":"India's Multidimensional Poverty Index headcount ratio declined from what percentage to what between 2013-14 and 2022-23?","opts":["40% to 20%","29.17% to 11.28%","50% to 25%","15% to 8%"],"ans":1,"exp":"Per NITI Aayog's MPI discussion papers, the MPI headcount ratio declined from 29.17% to 11.28% between 2013-14 and 2022-23 — with approximately 24.82 crore people exiting multidimensional poverty during this period."},
+{"id":129,"part":"P3D","type":"trick","diff":"hard","q":"NSDG (National Service Delivery Gateway) is best described as:","opts":["The national portal for all government job applications","A middleware integration layer (electronic switchboard) routing service requests between citizens, government portals, and back-end departmental databases","The database storing all Aadhaar biometric information","A government app store for mobile applications"],"ans":1,"exp":"NSDG is the integration middleware — the hidden 'plumbing' that connects a citizen's request (made via CSC, portal, or UMANG) to multiple back-end government databases simultaneously. Without NSDG, each e-service would need its own direct connection to every relevant database, making integration impossible at scale."},
+{"id":130,"part":"P3S","type":"analytical","diff":"hard","q":"India's space economy target is USD 44 billion by 2033 and 8% of global market by 2035, up from 2% now. What is the single most critical enabler that was absent before 2023?","opts":["Larger ISRO budget","Successful Chandrayaan-3 mission boosting India's reputation","Private sector participation — the 2023 Indian Space Policy opened end-to-end space activities to NGEs, creating a market where none existed before","International partnerships like NISAR and TRUST Initiative"],"ans":2,"exp":"Before the 2023 Space Policy, India's space sector was essentially a government monopoly — no private company could build satellites, launch vehicles, or operate ground segments commercially end-to-end. The policy created the market itself (not just a few exceptions) by permitting NGEs in all space activities. Without this structural change, a 4x growth in market share is mathematically impossible through ISRO alone."},
+{"id":131,"part":"P1","type":"trick","diff":"hard","q":"The Gadgil-Mukherjee Formula (used by the Planning Commission for Plan fund allocation) weighted which factors?","opts":["Only population and per-capita income","Population, per-capita income (inversely), fiscal performance, special problems of states (hills, backward areas), and plan performance","GDP contribution of the state and tax effort","Only fiscal deficit of the state and previous plan expenditure"],"ans":1,"exp":"The Gadgil-Mukherjee Formula weighted: population (60%), per-capita income (deviation from national average, for lower-income states — 25%), fiscal performance (7.5%), and special problems (hills, tribal areas, deserts, drought-prone — 7.5%). Plan performance was added as a sub-criterion in later revisions."},
+{"id":132,"part":"P2E","type":"trick","diff":"hard","q":"The Supreme Court's interim order of 19 February 2024 in WP 1164/2023 (Van Adhiniyam challenge) upheld the Godavarman directive's definition of forests. What is the Godavarman directive's key contribution?","opts":["It banned all diversion of forest land for commercial purposes permanently","It defined 'forest' broadly to include ALL forest land regardless of ownership, classification, or notification status — preventing private/unclassed forests from falling outside the FCA's protective ambit","It created the concept of compensatory afforestation","It gave NGT jurisdiction over all forest disputes"],"ans":1,"exp":"The 1996 T.N. Godavarman Thirumulpad v. Union of India Supreme Court judgment held that 'forest' under the FCA 1980 means all land recorded as forest in any government record, regardless of whether it is notified, reserved, protected, or unclassed. This broad definition protected ~1.97 lakh sq km of unclassed forests. The Van Adhiniyam 2023 critics argue it narrows this definition."},
+{"id":133,"part":"P3D","type":"direct","diff":"easy","q":"What was the total value of JAM-DBT transfers (cumulative Direct Benefit Transfers) as of the most recent available figure?","opts":["₹10 lakh crore","₹25 lakh crore","₹49.82 lakh crore","₹100 lakh crore"],"ans":2,"exp":"Cumulative Direct Benefit Transfers via the JAM trinity stood at ₹49.82 lakh crore, saving approximately USD 27 billion (₹2.18 lakh crore) in leakages by 2022, and continuing to grow."},
+{"id":134,"part":"P2T","type":"trick","diff":"hard","q":"India's WTO position on the E-commerce Moratorium is that:","opts":["India strongly supports extending the moratorium permanently to boost its IT exports","India is sceptical — arguing the moratorium costs developing countries customs revenue on digital trade and should not be made permanent without a comprehensive assessment of its fiscal impact","India supports the moratorium only if e-commerce companies pay a digital services tax instead","India has no formal position on the e-commerce moratorium"],"ans":1,"exp":"India (along with South Africa and some other developing nations) has been among the most vocal sceptics of permanently extending the WTO moratorium on customs duties on electronic transmissions. The argument: developing countries lose tariff revenue they could collect on digital downloads/streaming/software imports. This 'digital fiscal space' argument is India's consistent WTO position."},
+{"id":135,"part":"P3B","type":"trick","diff":"hard","q":"The 'pharmacy of the world' label has both a strength and a vulnerability dimension. What is the key vulnerability?","opts":["Indian generic drug quality is lower than branded drugs","India imports 80-85% of its Active Pharmaceutical Ingredients (APIs) from China — creating supply-chain dependence that COVID-19 exposed dramatically","Indian pharma companies are too small to compete globally","Indian generics face permanent TRIPS barriers in developed markets"],"ans":1,"exp":"India manufactures 20%+ of global generic drugs by volume but imports 80-85% of the APIs (the active chemical ingredients) from China. COVID-19 briefly disrupted this supply chain, causing alarm. The PLI scheme for pharma (₹15,000 crore) specifically targets domestic API manufacturing to reduce this vulnerability — a direct national security dimension to pharmaceutical policy."},
+{"id":136,"part":"P1","type":"direct","diff":"easy","q":"Which committee's 2017 report recommended both a fiscal deficit target of 2.5% of GDP AND a debt-to-GDP target of 60% (40% Centre + 20% states)?","opts":["Rangarajan Committee","N.K. Singh Committee (FRBM Review Committee)","Kelkar Committee","Vijay Kelkar Fiscal Responsibility Committee"],"ans":1,"exp":"The N.K. Singh Committee (FRBM Review Committee, 2017) recommended: fiscal deficit target of 2.5% of GDP and a total debt-to-GDP ratio of 60% (Centre: 40%, States: 20%) by 2023. An 'escape clause' was also recommended for national emergencies."},
+{"id":137,"part":"P2E","type":"trick","diff":"hard","q":"The 'Kunming-Montreal Global Biodiversity Framework' sets the '30x30 target'. What does this mean and when was it agreed?","opts":["Reduce biodiversity loss by 30% by 2030; agreed at COP26 Glasgow","Protect 30% of the world's land and 30% of oceans by 2030; agreed at COP-15 of CBD in December 2022 in Montreal","30% increase in protected areas and 30% reduction in pollution by 2030; agreed at COP-14 in New Delhi","30 countries commit to 30% forest cover; agreed at COP27"],"ans":1,"exp":"The Kunming-Montreal GBF (agreed at CBD COP-15, December 2022, Montreal) set the '30x30' target: protect at least 30% of global land and 30% of global oceans by 2030. This is the global biodiversity equivalent of the Paris Agreement for climate — and links directly to India's domestic law questions (Van Adhiniyam controversy, BD Amendment Act)."},
+{"id":138,"part":"P3D","type":"trick","diff":"hard","q":"Co-WIN, the COVID-19 vaccination management platform, managed India's 2.2 billion dose vaccination drive. What happened to Co-WIN after India's domestic vaccination was complete?","opts":["It was shut down and its data was deleted per privacy requirements","It was open-sourced and shared with other countries as a replicable DPI model","It was converted into a general health records management system under Ayushman Bharat Digital Mission","It was transferred to ICMR for research purposes"],"ans":1,"exp":"Co-WIN was open-sourced by the Indian government and offered to other countries as a replicable digital public goods model for vaccine management — cited in the G20 New Delhi Declaration as part of India's DPI export/sharing initiative (India Stack Global)."},
+{"id":139,"part":"P2T","type":"trick","diff":"hard","q":"India's CAD (Current Account Deficit) swung from a surplus of USD 13.5 billion in Q4 FY2024-25 to a deficit of USD 2.4 billion in Q1 FY2025-26. What is the primary structural driver of this swing?","opts":["A sudden collapse in remittances","The merchandise trade deficit widened from USD 63.8 billion to USD 68.5 billion, and while the services surplus remained strong (USD 47.9 billion), the overall current account moved from surplus to deficit as remittances and services couldn't fully offset the larger merchandise gap","Gold imports tripled in Q1 FY26","RBI stopped purchasing foreign exchange, causing technical accounting changes"],"ans":1,"exp":"The swing reflects seasonality (Q4 often sees strong remittances around the financial year end) combined with the widening merchandise deficit. The services surplus (USD 47.9 billion, up from USD 39.7 billion YoY) and remittances (USD 33.2 billion, up 18% YoY) actually improved — but not enough to offset the Q1 merchandise deficit of USD 68.5 billion."},
+{"id":140,"part":"P3S","type":"trick","diff":"hard","q":"On the Gaganyaan mission, the Service Module will burn up on re-entry. Which part returns to Earth?","opts":["Only the astronauts in space suits; no capsule returns","The Crew Module — the pressurised, habitable capsule — returns; the Service Module (propulsion, power) burns up","Both modules return together as an integrated unit","Neither returns — the crew transfers to ISS for return"],"ans":1,"exp":"The Orbital Module = Crew Module (CM) + Service Module (SM). The CM is pressurised and habitable — it houses the crew during flight and survives re-entry (with a heat shield) before splashing down in the Bay of Bengal. The SM provides propulsion and power in orbit and burns up during re-entry. This is the same architecture as the Apollo and Soyuz spacecraft."},
+{"id":141,"part":"P2E","type":"direct","diff":"easy","q":"Which NAPCC Mission directly aims to increase sequestration via afforestation and achieved coverage of 11.22 million hectares between 2015-16 and 2020-21?","opts":["National Water Mission","National Mission on Strategic Knowledge for Climate Change","Green India Mission (GIM)","National Mission for Sustaining the Himalayan Ecosystem"],"ans":2,"exp":"The Green India Mission (GIM), formally launched in 2015, targets 10 million hectares of afforestation/forest quality improvement and 50-60 MT CO₂/year sequestration. Between 2015-16 and 2020-21, it supported afforestation across 11.22 million hectares — slightly exceeding the 10 million ha target in terms of area treated."},
+{"id":142,"part":"P1","type":"analytical","diff":"hard","q":"Critics say India's headline 7.6% GDP growth in FY2025-26 masks 'jobless growth'. What is the most technically rigorous version of this argument?","opts":["GDP data is fabricated; real growth is much lower","Even though overall employment (WPR) and LFPR have improved per PLFS, the quality of jobs created is predominantly informal, self-employed, and low-productivity — meaning economic growth is not translating into a proportional increase in formal, well-remunerated employment that poverty reduction requires","Unemployment rate rose from 4.9% to 5.1% in FY26, proving job losses","Services sector growth is excluded from GDP calculations"],"ans":1,"exp":"The technically rigorous version of the 'jobless growth' argument focuses on job QUALITY, not just quantity. PLFS data shows LFPR rising and UR falling — so people ARE finding work. But the self-employment share remains >56%, most new 'employment' is in low-productivity categories, and formal job creation (measured by EPFO enrollment) lags behind GDP growth rates."},
+{"id":143,"part":"P3I","type":"trick","diff":"hard","q":"Under the PPV&FR Act 2001, Farmers' Rights are explicitly protected. Which of the following is NOT a right that farmers have under this Act?","opts":["Right to save seeds of protected varieties for sowing in their own farm","Right to exchange seeds of protected varieties with other farmers","Right to sell branded seeds of a protected variety under the registered trademark","Right to sow, resow, and share seeds of protected varieties"],"ans":2,"exp":"Farmers CAN save, use, sow, resow, exchange, share, and even SELL seeds of protected varieties — EXCEPT: they cannot sell branded/packaged seed under the variety's registered trademark. Selling 'Variety X seed' in a packet using the breeder's registered brand name would infringe the trademark and plant variety protection. Selling the same seeds in bulk without the trademark is permitted."},
+{"id":144,"part":"P2T","type":"direct","diff":"easy","q":"WIPO was established in which year and how many international IP treaties does it administer?","opts":["1945; 12 treaties","1967; 26 international IP treaties","1980; 15 treaties","1995 (same as WTO); 20 treaties"],"ans":1,"exp":"WIPO was established in 1967 (one of the oldest UN specialized agencies), headquartered in Geneva, with 193 member states. It administers 26 international IP treaties including the PCT, Madrid System, Paris Convention, and Berne Convention."},
+{"id":145,"part":"P3D","type":"trick","diff":"hard","q":"GeM (Government e-Marketplace) was launched in August 2016. Its primary anti-corruption mechanism is:","opts":["All government purchases above ₹1 lakh must be approved by CVC","Eliminating human intermediaries from the government procurement process — all purchases are made through a transparent online platform where prices are visible and comparable","Installing CCTV in government procurement offices","Requiring three-quote tenders for all purchases above ₹50,000"],"ans":1,"exp":"GeM's anti-corruption value is structural: by moving procurement online, it eliminates the human interface between buyer (government official) and seller (vendor) where kickbacks/commissions historically occurred. Price transparency (all vendors' prices visible) and automated price comparison prevent price rigging. GMV exceeded ₹3 lakh crore by 2025."},
+{"id":146,"part":"P1","type":"trick","diff":"hard","q":"Budget 2026-27 announced a ₹10,000 crore 'Biopharma SHAKTI' mission. What does it include?","opts":["Only funding for COVID-19 vaccine reserve stockpiles","₹10,000 crore over 5 years for 3 new + 7 upgraded NIPERs and 1,000+ clinical trial sites to build India's end-to-end pharmaceutical innovation ecosystem","₹10,000 crore for API (Active Pharmaceutical Ingredient) manufacturing PLI scheme","₹10,000 crore for generic drug export subsidies"],"ans":1,"exp":"Biopharma SHAKTI (Budget 2026-27) is a ₹10,000 crore, 5-year mission that includes 3 new NIPERs (National Institutes of Pharmaceutical Education and Research) + upgradation of 7 existing NIPERs, and development of 1,000+ clinical trial sites — aimed at building India's complete pharmaceutical innovation ecosystem from research to clinical testing."},
+{"id":147,"part":"P2E","type":"trick","diff":"hard","q":"India's Ethanol Blending Programme (EBP) connects Biotechnology (bioethanol production), Agriculture (sugarcane/maize feedstock), and Energy (blending petrol). What was the blending level in 2024 and what is the 2025 target?","opts":["10% actual (2024); 15% target (2025)","15% actual (2024); 20% target (2025)","20% actual (2024); target already met","8% actual (2024); 15% target (2025)"],"ans":1,"exp":"Ethanol blending reached 15% in 2024, saving ₹99,014 crore in foreign exchange and reducing 519 lakh MT CO₂. The government's target is 20% blending by 2025. This programme connects biofuels (BioE3 Policy), agricultural surplus utilisation, and energy security simultaneously."},
+{"id":148,"part":"P3D","type":"direct","diff":"easy","q":"Broadband subscribers in India grew from how many (2014-15) to how many (2024-25), and by what percentage did data costs fall?","opts":["10 crore to 50 crore; costs fell 50%","25 crore to 103 crore; data costs fell 97%","15 crore to 75 crore; costs fell 80%","5 crore to 120 crore; costs fell 99%"],"ans":1,"exp":"Broadband subscribers grew from 25 crore (2014-15) to 103 crore (2024-25) — a 400% increase. Data costs fell by 97% since 2014 (per MeitY March 2026), making India one of the cheapest mobile data markets globally at ~₹8-15 per GB average."},
+{"id":149,"part":"P2T","type":"analytical","diff":"hard","q":"India's UPI is described as handling '49% of global real-time payments (2023)'. A critic argues this percentage is misleading. What is the strongest version of their argument?","opts":["UPI transaction data is government-fabricated","The 49% figure reflects volume (number of transactions) — many of which are small-value peer-to-peer payments; India's share of global real-time payment VALUE is much lower because average UPI transaction sizes are small compared to high-value corporate real-time transfers in developed markets","UPI is only available in India so global comparisons are meaningless","The 49% includes all NPCI products not just UPI"],"ans":1,"exp":"This is the volume vs value distinction. UPI processes billions of small consumer payments (₹50 tea, ₹200 groceries). Corporate real-time payments in the EU/UK/US (like SEPA Instant or Faster Payments) are fewer in number but much higher in value per transaction. India dominates VOLUME but not necessarily VALUE — a nuance important for accurate analysis."},
+{"id":150,"part":"P3I","type":"trick","diff":"hard","q":"Which of the following best describes the DIFFERENCE between a Patent and a Trade Secret?","opts":["Both provide 20 years of protection; patents are for products, trade secrets for processes","A patent requires public disclosure of the invention in exchange for 20 years of exclusive rights; a trade secret requires secrecy to be maintained (no disclosure) and lasts indefinitely as long as secrecy holds — but is lost permanently if the secret becomes public","Trade secrets are stronger than patents because they last longer","Patents are administered by WIPO; trade secrets by national courts only"],"ans":1,"exp":"The fundamental trade-off: a patent grants 20 years of legal exclusivity in exchange for full public disclosure of how the invention works. A trade secret gives potentially unlimited protection but requires active secrecy maintenance — and is lost irreversibly if the secret leaks or if a competitor independently discovers/reverse-engineers it. Coca-Cola's formula is the classic trade secret; its 130+ years of protection would have been impossible via patent."},
+{"id":151,"part":"P1","type":"trick","diff":"hard","q":"The carbon credit trading scheme was introduced in India via which Act?","opts":["NAPCC 2008 was amended to include it","Environment Protection Act 1986 amendment","Energy Conservation (Amendment) Act, 2022","GST Council's September 2025 decision"],"ans":2,"exp":"The Energy Conservation (Amendment) Act, 2022 introduced the Carbon Credit Trading Scheme (CCTS) in India — establishing a domestic carbon market where designated consumers (large energy users) receive carbon credits for exceeding renewable energy consumption mandates, which can then be traded."},
+{"id":152,"part":"P3B","type":"trick","diff":"hard","q":"DRR Dhan 100 is not classified as a 'GM crop' under Indian regulations. Why not?","opts":["It was developed by a public research institution, not a private company","It uses genome editing (CRISPR) to modify the plant's own existing DNA without inserting any foreign/exogenous DNA — Indian regulations distinguish between transgenic crops (foreign DNA inserted) and genome-edited crops (own DNA modified)","It is classified as a hybrid variety, not a GM crop","It was approved before India had GM crop regulations"],"ans":1,"exp":"Indian biosafety regulation makes a critical distinction: transgenic (GMO) crops involve inserting foreign DNA from another organism, requiring GEAC clearance under the full GM crop regulatory framework. Genome-edited crops (like DRR Dhan 100 using CRISPR) modify only the plant's own existing DNA — no foreign material. India treats these as a separate, lighter regulatory category."},
+{"id":153,"part":"P2E","type":"direct","diff":"easy","q":"COP30 (Belém, November 2025) committed to mobilising how much climate finance annually by 2035?","opts":["$300 billion (the NCQG from COP29)","$500 billion","$1.3 trillion","$100 billion (the original Paris pledge finally met)"],"ans":2,"exp":"COP30's Belém Political Package committed to mobilising $1.3 trillion annually by 2035 for climate action. This is distinct from the COP29 NCQG ($300 billion/year by 2035 from developed countries alone) — the $1.3 trillion is the broader mobilisation target including private finance."},
+{"id":154,"part":"P1","type":"trick","diff":"hard","q":"The 'Effective Revenue Deficit' concept is different from 'Revenue Deficit'. What does it adjust for?","opts":["Inflation adjustments to make revenue figures comparable across years","Grants-in-aid given to states for creating capital assets are subtracted from revenue deficit — because while these are revenue expenditure in accounting terms, they create capital assets at the state level, so they're not 'wasteful' consumption spending","Interest payments on past borrowings are added back","Off-budget borrowings of PSUs are included"],"ans":1,"exp":"Revenue Deficit = Revenue Expenditure - Revenue Receipts. Effective Revenue Deficit = Revenue Deficit - Grants-in-Aid for Capital Assets. The rationale: grants given to states to build schools, roads, or hospitals are classified as 'revenue expenditure' in Central Government accounts (because grants are always revenue), but they create state-level capital assets — so they're not genuinely 'wasteful' consumption spending. Subtracting them gives a 'truer' picture of purely non-asset-creating deficit."},
+{"id":155,"part":"P3S","type":"trick","diff":"hard","q":"NISAR (NASA-ISRO SAR) uses both L-band and S-band radar. Why are TWO frequencies better than one for Earth observation?","opts":["Two frequencies double the data volume, allowing faster Earth mapping","Different frequencies penetrate different materials: L-band (23cm wavelength) penetrates thick vegetation canopies and is better for forest monitoring and ice; S-band (12cm) is better for soil moisture and agricultural monitoring — dual frequency provides complementary data no single frequency could give","Two frequencies reduce interference with satellite communications","International regulations require dual-frequency operation for Earth observation satellites"],"ans":1,"exp":"SAR frequency determines penetration depth. L-band (longer wavelength, ~23cm) penetrates thick forest canopies and shows subsurface changes — ideal for deforestation monitoring, glacier dynamics. S-band (shorter, ~12cm) reflects better off soil surfaces — ideal for soil moisture, crop monitoring. Together they provide a comprehensive view of Earth's surface that neither alone could achieve."},
+{"id":156,"part":"P2T","type":"trick","diff":"hard","q":"The WTO Appellate Body crisis began when the US blocked appointment of new judges in 2017, rendering it dysfunctional by December 2019. India's response has been to:","opts":["Support the US position and advocate for abolishing the Appellate Body","Join the Multi-Party Interim Appeal Arbitration Arrangement (MPIAA/MPIA) as an alternative dispute resolution mechanism, while also calling for Appellate Body reform","Withdraw from WTO dispute settlement entirely","File all disputes at the ICJ instead"],"ans":1,"exp":"India joined the MPIA (Multi-Party Interim Appeal Arbitration Arrangement) — a plurilateral interim mechanism created by the EU and others to fill the Appellate Body vacuum. India simultaneously advocates for restoring a fully functional multilateral Appellate Body. This is India's pragmatic 'workaround while pushing for reform' approach."},
+{"id":157,"part":"P3D","type":"trick","diff":"hard","q":"UMANG's core innovation over previous e-government approaches is:","opts":["It is the first government app with offline functionality","It aggregates 2,446+ government services from multiple ministries and state governments into a single 'super-app' with 23 Indian language support — eliminating the need for citizens to navigate dozens of separate government apps or websites","It uses blockchain to ensure data security of all government records","It was built entirely by Indian private sector companies with no government involvement"],"ans":1,"exp":"Before UMANG, each government department had its own app (EPFO had one app, railways had another, passport had another). A citizen needed 15-20 different apps to access different services. UMANG aggregates all these into one app — the 'government super-app' concept. The 23-language support (including BHASHINI integration) ensures non-English speakers can access services in their native language."},
+];
+
+let filtered = [...ALL_Q];
+let cur = 0;
+let answered = {};
+let reviewMode = false;
+let saveTimer = null;
+
+const STORE_KEY = 'c5-mcq-answered-v1';
+
+async function loadProgress(){
+  try{
+    const res = await window.storage.get(STORE_KEY, false);
+    if(res && res.value){
+      answered = JSON.parse(res.value);
+    }
+  }catch(e){
+    // no saved progress yet — fine, start fresh
+  }
+}
+
+function persistProgress(){
+  clearTimeout(saveTimer);
+  const note = document.getElementById('save-note');
+  if(note) note.textContent = 'Saving…';
+  saveTimer = setTimeout(async ()=>{
+    try{
+      await window.storage.set(STORE_KEY, JSON.stringify(answered), false);
+      if(note){
+        note.textContent = 'Progress saved ✓';
+        setTimeout(()=>{ if(note.textContent==='Progress saved ✓') note.textContent=''; }, 1500);
+      }
+    }catch(e){
+      if(note) note.textContent = 'Could not save progress (storage unavailable)';
+    }
+  }, 250);
+}
+
+function getFiltered(){
+  const p=document.getElementById('filter-part').value;
+  const d=document.getElementById('filter-diff').value;
+  const t=document.getElementById('filter-type').value;
+  let base = ALL_Q.filter(q=>(p==='all'||q.part===p)&&(d==='all'||q.diff===d)&&(t==='all'||q.type===t));
+  if(reviewMode){
+    base = base.filter(q=>{
+      const a = answered[q.id];
+      if(!a) return false;
+      return a.chosen === -1 || a.chosen !== q.ans;
+    });
+  }
+  return base;
+}
+
+let cramMode = false;
+
+function toggleCram(){
+  cramMode = !cramMode;
+  document.getElementById('cram-btn').classList.toggle('active', cramMode);
+  document.getElementById('cram-btn').textContent = cramMode ? '✓ Cram mode — viewing answers' : '⚡ Cram mode — show all answers';
+  document.getElementById('jump-panel').style.display = 'none';
+  if(cramMode){
+    document.getElementById('quiz-mode-area').style.display = 'none';
+    document.getElementById('cram-area').style.display = 'block';
+    renderCram();
+  } else {
+    document.getElementById('cram-area').style.display = 'none';
+    document.getElementById('quiz-mode-area').style.display = '';
+    renderQ();
+  }
+}
+
+function renderCram(){
+  const list = getFiltered();
+  const area = document.getElementById('cram-area');
+  if(!list.length){
+    area.innerHTML = '<div class="empty">No questions match this filter.</div>';
+    return;
+  }
+  const groups = {};
+  const order = [];
+  list.forEach(q=>{
+    if(!groups[q.part]){ groups[q.part]=[]; order.push(q.part); }
+    groups[q.part].push(q);
+  });
+  let html = `<div class="cram-hint">${list.length} question(s) · correct answer marked green · scroll to skim</div>`;
+  order.forEach(part=>{
+    html += `<div class="cram-section"><div class="cram-section-title">${partLabel(part)}</div>`;
+    groups[part].forEach(q=>{
+      const letter = String.fromCharCode(65+q.ans);
+      html += `<div class="cram-row">
+        <div class="cram-idx">${q.id}</div>
+        <div>
+          <div class="cram-badges">
+            <span class="badge b-type">${typeLabel(q.type)}</span>
+            <span class="badge b-diff-${q.diff}">${q.diff==='easy'?'Easy':q.diff==='med'?'Medium':'Hard'}</span>
+          </div>
+          <div class="cram-q">${q.q}</div>
+          <div class="cram-ans"><span class="cram-letter">${letter}.</span> ${q.opts[q.ans]}</div>
+          <div class="cram-exp">${q.exp}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  area.innerHTML = html;
+}
+
+function toggleReview(){
+  reviewMode = !reviewMode;
+  document.getElementById('review-btn').classList.toggle('active', reviewMode);
+  filtered = getFiltered();
+  cur = 0;
+  renderQ();
+  updateStats();
+  document.getElementById('bank-sub').textContent = reviewMode
+    ? filtered.length+' question(s) you got wrong or skipped — clear these to finish strong'
+    : filtered.length+' questions in current filter — direct recall, tricky distractors, and analytical';
+}
+
+function toggleJump(){
+  const panel = document.getElementById('jump-panel');
+  const open = panel.style.display !== 'none';
+  if(open){ panel.style.display='none'; return; }
+  renderJumpPanel();
+  panel.style.display='grid';
+}
+
+function renderJumpPanel(){
+  const panel = document.getElementById('jump-panel');
+  if(!filtered.length){ panel.innerHTML = '<div class="empty">No questions to jump to.</div>'; return; }
+  let html='';
+  filtered.forEach((q,i)=>{
+    const a = answered[q.id];
+    let cls = 'jump-cell';
+    if(i===cur) cls += ' cur';
+    if(a){
+      if(a.chosen===-1) cls += ' skip';
+      else if(a.chosen===q.ans) cls += ' correct';
+      else cls += ' wrong';
+    }
+    html += `<button class="${cls}" onclick="jumpTo(${i})" title="Question ${i+1}">${i+1}</button>`;
+  });
+  panel.innerHTML = html;
+}
+
+function jumpTo(i){
+  cur = i;
+  renderQ();
+  document.getElementById('jump-panel').style.display='none';
+}
+
+function shuffleQ(){
+  filtered=getFiltered();
+  for(let i=filtered.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [filtered[i],filtered[j]]=[filtered[j],filtered[i]];
+  }
+  cur=0;
+  renderQ();
+  updateStats();
+}
+
+function applyFilters(){
+  filtered=getFiltered();
+  cur=0;
+  if(cramMode){
+    renderCram();
+  } else {
+    renderQ();
+    updateStats();
+  }
+  document.getElementById('bank-sub').textContent=filtered.length+' questions in current filter — direct recall, tricky distractors, and analytical';
+}
+
+document.getElementById('filter-part').addEventListener('change',applyFilters);
+document.getElementById('filter-diff').addEventListener('change',applyFilters);
+document.getElementById('filter-type').addEventListener('change',applyFilters);
+
+function renderQ(){
+  const area=document.getElementById('quiz-area');
+  if(!filtered.length){
+    area.innerHTML = reviewMode
+      ? '<div class="empty">Nothing to review — you have no wrong or skipped questions in this filter. 🎉</div>'
+      : '<div class="empty">No questions match this filter.</div>';
+    document.getElementById('jump-panel').style.display='none';
+    return;
+  }
+  if(cur>=filtered.length){showResult();return;}
+  const q=filtered[cur];
+  const state=answered[q.id];
+  const prog=((cur)/filtered.length*100).toFixed(0);
+  document.getElementById('prog').style.width=prog+'%';
+  let html=`<div class="card"><div class="q-meta">
+    <span class="badge b-part">${partLabel(q.part)}</span>
+    <span class="badge b-type">${typeLabel(q.type)}</span>
+    <span class="badge b-diff-${q.diff}">${q.diff==='easy'?'Easy':q.diff==='med'?'Medium':'Hard'}</span>
+  </div>
+  <div class="q-num">Question ${cur+1} of ${filtered.length}${reviewMode?' · review mode':''}</div>
+  <div class="q-text">${q.q}</div>
+  <div class="options">`;
+  q.opts.forEach((o,i)=>{
+    let cls='opt';
+    let dis='';
+    if(state!==undefined){
+      dis='disabled';
+      if(i===q.ans)cls+=' correct';
+      else if(i===state.chosen&&state.chosen!==q.ans)cls+=' wrong';
+    }
+    html+=`<button class="${cls}" ${dis} onclick="answer(${q.id},${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`;
+  });
+  html+='</div>';
+  if(state!==undefined){
+    const isCorrect = state.chosen===q.ans;
+    html+=`<div class="explanation ${isCorrect?'is-correct':'is-wrong'}"><strong>${isCorrect?'Correct':'Incorrect'}</strong>${q.exp}</div>`;
+  }
+  html+='</div>';
+  area.innerHTML=html;
+  if(document.getElementById('jump-panel').style.display!=='none') renderJumpPanel();
+}
+
+function partLabel(p){return{P1:'Part 1 — Economy',P2E:'Part 2A — Env',P2T:'Part 2B — Trade',P2S:'Part 2C — SDGs',P3S:'Part 3A — Space',P3B:'Part 3B — Bio/Nano',P3I:'Part 3C — IPR',P3D:'Part 3D — Digital'}[p]||p;}
+function typeLabel(t){return{direct:'Direct recall',trick:'Tricky',analytical:'Analytical',date:'Date/Number'}[t]||t;}
+
+function answer(qid,chosen){
+  if(answered[qid]!==undefined)return;
+  const q=ALL_Q.find(x=>x.id===qid);
+  answered[qid]={chosen};
+  renderQ();
+  updateStats();
+  persistProgress();
+}
+
+function nextQ(){cur=Math.min(cur+1,filtered.length);renderQ();}
+function prevQ(){cur=Math.max(cur-1,0);renderQ();}
+function skipQ(){
+  const q=filtered[cur];
+  if(answered[q.id]===undefined)answered[q.id]={chosen:-1};
+  cur=Math.min(cur+1,filtered.length);
+  renderQ();
+  updateStats();
+  persistProgress();
+}
+
+function updateStats(){
+  const ids=filtered.map(q=>q.id);
+  let c=0,w=0,s=0;
+  ids.forEach(id=>{
+    const a=answered[id];
+    if(!a)return;
+    const q=ALL_Q.find(x=>x.id===id);
+    if(a.chosen===-1)s++;
+    else if(a.chosen===q.ans)c++;
+    else w++;
+  });
+  document.getElementById('s-total').textContent=filtered.length;
+  document.getElementById('s-correct').textContent=c;
+  document.getElementById('s-wrong').textContent=w;
+  document.getElementById('s-skip').textContent=s;
+}
+
+function resetAll(){
+  if(reviewMode){
+    // in review mode, "reset" only clears the items currently under review
+    filtered.forEach(q=>{ delete answered[q.id]; });
+    reviewMode=false;
+    document.getElementById('review-btn').classList.remove('active');
+  } else {
+    answered={};
+  }
+  cur=0;
+  filtered=getFiltered();
+  renderQ();
+  updateStats();
+  persistProgress();
+}
+
+function showResult(){
+  const ids=filtered.map(q=>q.id);
+  let c=0,w=0,s=0;
+  ids.forEach(id=>{
+    const a=answered[id];
+    if(!a){s++;return;}
+    const q=ALL_Q.find(x=>x.id===id);
+    if(a.chosen===-1)s++;
+    else if(a.chosen===q.ans)c++;
+    else w++;
+  });
+  const pct=Math.round(c/filtered.length*100);
+  const pass = pct>=60;
+  const stampText = pct>=80?'Cleared':pct>=60?'On Track':'Needs Revision';
+  const msg=pct>=80?'Excellent! Ready for the exam.':pct>=60?'Good progress — review the ones you missed.':'Keep going — focus on the Quick Recall boxes in your study guide.';
+  const wrongOrSkipped = w+s;
+  document.getElementById('quiz-area').innerHTML=`<div class="result-panel">
+    <div class="result-stamp ${pass?'pass':''}">${stampText}</div>
+    <div class="result-score">${pct}%</div>
+    <div class="result-msg">${c} correct / ${w} wrong / ${s} skipped<br>${msg}</div>
+    <div class="result-actions">
+      <button class="btn-primary" onclick="resetAll()">Restart this filter ↺</button>
+      ${wrongOrSkipped>0 ? `<button onclick="toggleReview()">Review ${wrongOrSkipped} wrong/skipped →</button>` : ''}
+    </div>
+  </div>`;
+  document.getElementById('prog').style.width='100%';
+}
+
+document.addEventListener('keydown', (e)=>{
+  const tag = (e.target && e.target.tagName) || '';
+  if(tag==='SELECT' || tag==='INPUT' || tag==='TEXTAREA') return;
+  const key = e.key.toLowerCase();
+  if(['1','2','3','4','a','b','c','d'].includes(key)){
+    if(!filtered.length || cur>=filtered.length) return;
+    const idx = '1234'.includes(key) ? '1234'.indexOf(key) : 'abcd'.indexOf(key);
+    const q = filtered[cur];
+    if(idx < q.opts.length) answer(q.id, idx);
+  } else if(key==='arrowright'){
+    nextQ();
+  } else if(key==='arrowleft'){
+    prevQ();
+  } else if(key==='s'){
+    skipQ();
+  }
+});
+
+(async function init(){
+  await loadProgress();
+  filtered=ALL_Q.slice();
+  renderQ();
+  updateStats();
+})();
+</script>
